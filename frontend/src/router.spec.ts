@@ -12,6 +12,18 @@ import { authStore } from './store/modules/auth';
 const mockSnowplow = vi.fn();
 globalThis.snowplow = mockSnowplow;
 
+const component = { template: '<div />' };
+
+vi.mock('./components/Home.vue', () => ({ default: component }));
+vi.mock('./components/InputForm.vue', () => ({ default: component }));
+vi.mock('./components/ErrorPage.vue', () => ({ default: component }));
+vi.mock('./components/NotFound.vue', () => ({ default: component }));
+vi.mock('./components/PublishedReportPage.vue', () => ({ default: component }));
+vi.mock('./components/DraftReportPage.vue', () => ({ default: component }));
+vi.mock('./components/LoginError.vue', () => ({ default: component }));
+vi.mock('./components/TokenExpired.vue', () => ({ default: component }));
+vi.mock('./components/ContactError.vue', () => ({ default: component }));
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------

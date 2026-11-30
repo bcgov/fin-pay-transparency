@@ -5,6 +5,30 @@ import { appStore } from './store/modules/app';
 import { authStore } from './store/modules/auth';
 import { ADMIN_ROLE_NAME } from './constants';
 
+const component = { template: '<div />' };
+
+vi.mock('./components/DashboardPage.vue', () => ({ default: component }));
+vi.mock('./components/ReportsPage.vue', () => ({ default: component }));
+vi.mock('./components/AnnouncementsPage.vue', () => ({ default: component }));
+vi.mock('./components/AddAnnouncementPage.vue', () => ({ default: component }));
+vi.mock('./components/EditAnnouncementPage.vue', () => ({
+  default: component,
+}));
+vi.mock('./components/UserManagementPage.vue', () => ({ default: component }));
+vi.mock('./components/InvitationExpired.vue', () => ({ default: component }));
+vi.mock('./components/UnauthorizedError.vue', () => ({ default: component }));
+vi.mock('./components/AnalyticsPage.vue', () => ({ default: component }));
+vi.mock('./components/EmployersPage.vue', () => ({ default: component }));
+vi.mock('./components/ErrorPage.vue', () => ({ default: component }));
+vi.mock('./components/NotFound.vue', () => ({ default: component }));
+vi.mock('./components/LoginError.vue', () => ({ default: component }));
+vi.mock('./components/TokenExpired.vue', () => ({ default: component }));
+vi.mock('./components/Login.vue', () => ({ default: component }));
+vi.mock('./components/Logout.vue', () => ({ default: component }));
+vi.mock('./services/notificationService', () => ({
+  NotificationService: {},
+}));
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------

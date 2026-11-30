@@ -224,7 +224,8 @@ router.beforeEach((to, _from, next) => {
             to.meta.requiresRole &&
             !aStore.doesUserHaveRole(to.meta.requiresRole)
           ) {
-            next('notfound');
+            next('/notfound');
+            return;
           }
           next();
         })

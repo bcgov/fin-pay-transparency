@@ -1,0 +1,68 @@
+{
+  "name": "AppDev",
+
+  // Image: Node.js & TypeScript (https://github.com/devcontainers/images/tree/main/src/typescript-node)
+  // Beyond TypeScript, Node.js, and git, this image / Dockerfile includes eslint, zsh, Oh My Zsh!,
+  // a non-root `node` user with sudo access, and a set of common dependencies for development.
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:5-24-bookworm",
+
+  // Set the name and group that will show in docker ui. Without this it will show with a random name like `serene_ganguly`
+  "runArgs": [
+    "--name=PTRT-AppDev-devcontainer-${devcontainerId}",
+    "--label=com.docker.compose.project=PTRT"
+  ],
+
+  // Features to add to the dev container. More info: https://containers.dev/features.
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {},
+    "ghcr.io/devcontainers/features/powershell:2": {}
+  },
+
+  // Use 'forwardPorts' to make a list of ports inside the container available locally.
+  "forwardPorts": [8081, 8084, 3002, 5432, 3000, 3001, 3011, 3310 ],
+  "portsAttributes": {
+    "8081": { "label": "frontend" },
+    "8084": { "label": "admin-frontend" },
+    "3002": { "label": "backend-external" },
+    "5432": { "label": "PostgreSQL (container)" },
+    "3000": { "label": "backend" },
+    "3001": { "label": "doc-gen-service" },
+    "3011": { "label": "clamav-service" },
+    "3310": { "label": "ClamAV daemon (container)" }
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "vue.volar",
+        "vitest.explorer",
+        "orta.vscode-jest",
+        "ms-playwright.playwright"
+      ]
+    }
+  },
+
+  // This will create new volumes just for node_modules which solves a couple issues.
+  // 1. npm install is way too slow for the number of projects in this mono-repo; mounts speeds up disk access.
+  // 2. npm installs either windows binaries or linux binaries, but not both. so npm must be run seperatley on linux.
+  // 3. vuetify-theme is symlinked to node_modules, which causes issues switching from linux/windows.
+  "mounts": [
+    "source=${localWorkspaceFolderBasename}-frontend-node_modules,target=${containerWorkspaceFolder}/frontend/node_modules,type=volume",
+    "source=${localWorkspaceFolderBasename}-admin-frontend-node_modules,target=${containerWorkspaceFolder}/admin-frontend/node_modules,type=volume",
+    "source=${localWorkspaceFolderBasename}-backend-node_modules,target=${containerWorkspaceFolder}/backend/node_modules,type=volume",
+    "source=${localWorkspaceFolderBasename}-backend-external-node_modules,target=${containerWorkspaceFolder}/backend-external/node_modules,type=volume",
+    "source=${localWorkspaceFolderBasename}-doc-gen-service-node_modules,target=${containerWorkspaceFolder}/doc-gen-service/node_modules,type=volume",
+    "source=${localWorkspaceFolderBasename}-clamav-service-node_modules,target=${containerWorkspaceFolder}/clamav-service/node_modules,type=volume",
+    "source=${localWorkspaceFolderBasename}-vuetify-theme-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/node_modules,type=volume",
+    "source=${localWorkspaceFolderBasename}-react-components-demo-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/demos/bcgov-react-components-demo/node_modules,type=volume",
+    "source=${localWorkspaceFolderBasename}-vuetify-style-demo-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/demos/bcgov-vuetify-style-demo/node_modules,type=volume",
+  ],
+  "remoteUser": "node",
+  "postCreateCommand": {
+    "Finish setting up mounts": "sudo chown node:node frontend/node_modules admin-frontend/node_modules backend/node_modules backend-external/node_modules doc-gen-service/node_modules clamav-service/node_modules packages/@bcgov_vuetify-theme/node_modules packages/@bcgov_vuetify-theme/demos/bcgov-react-components-demo/node_modules packages/@bcgov_vuetify-theme/demos/bcgov-vuetify-style-demo/node_modules",
+    "Alias `pwsh` as `powershell` so VS Code tasks work in the container": "sudo ln -sfn \"$(command -v pwsh)\" /usr/local/bin/powershell",
+    "Install Playwright browser runtime dependencies": "npx -y playwright install-deps"
+  }
+}

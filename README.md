@@ -1,4 +1,4 @@
-[![Lifecycle:Maturing](https://img.shields.io/badge/Lifecycle-Maturing-007EC6)](https://github.com/bcgov/fin-pay-transparency)
+[![Lifecycle:Maturing](https://img.shields.io/badge/Lifecycle-Stable-97ca00)](https://github.com/bcgov/fin-pay-transparency)
 
 | Service in Monorepo | SonarCloud                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -43,7 +43,7 @@ Pay Transparency Reporting Tool is a webapp that employers use to generate a pdf
 1. BC Gov VPN
 1. Keycloak and BCeID authorization
 1. Podman (or equivalent for running docker containers)
-1. Node.js
+1. Node.js or DevContainers
 1. Ports need to be available for the application to work locally
    - 8081 frontend
    - 8084 admin-frontend
@@ -57,80 +57,86 @@ Pay Transparency Reporting Tool is a webapp that employers use to generate a pdf
 ### Repo setup
 
 1. Clone repo
-
 1. Create and populate environment variable files
-
-   `/backend/.env`
-
-   `/frontend/env.js`
-
-1. (Optional) A VSCode workspace is provided in .vscode/fin-pay-transparency.code-workspace which can easily install npm packages and launch all services.
-
+   ```
+   /backend/.env
+   /frontend/env.js
+   /admin-frontend/env.js
+   ```
+1. (Optional) Reopen in DevContainers
+1. (Optional) A VSCode workspace is provided in .vscode/fin-pay-transparency.code-workspace
+1. (Optional) Tasks.json and launch.json are fully configured for intalling all packages and launching the app.
 1. Install npm packages for each project in repo
-
-   `npm -C backend ci`
-
-   `npm -C backend-external ci`
-
-   `npm -C doc-gen-service ci`
-
-   `npm -C frontend ci`
-
-   `npm -C admin-frontend ci`
-
+   ```
+   npm -C backend ci
+   npm -C backend-external ci
+   npm -C doc-gen-service ci
+   npm -C frontend ci
+   npm -C admin-frontend ci
+   ```
 1. Build and start the database container
-
-   `podman-compose up --build -d database`
-
+   ```
+   podman-compose up --build -d database
+   ```
 1. Run the database migrations to create/update the database for this project
-
-   `podman-compose up -d database-migrations`
+   ```
+   podman-compose up -d database-migrations
+   ```
+1. Run the clamav container
+   ```
+   podman-compose up -d clamav
+   ```
 
 ### Start servers
 
 - The backend requires the doc-gen-service and the database docker container to be running.
 - The backend-external requires the backend service to be running.
 - The frontend requires the backend to be running in order to login.
-
-`npm -C backend run dev`
-
-`npm -C backend-external run dev`
-
-`npm -C doc-gen-service run dev`
-
-`npm -C frontend run serve`
-
-`npm -C admin-frontend run serve`
+```
+npm -C backend run dev
+npm -C backend-external run dev
+npm -C doc-gen-service run dev
+npm -C clamav-service run dev
+npm -C frontend run serve
+npm -C admin-frontend run serve
+```
 
 ### Tests
 
 #### Unit
 
-All projects have unit tests and can be run with
-
-`npm run test`
+**All projects** have unit tests and can be run with
+```
+npm run test
+```
 
 #### Integration
 
-Only backend-external has integration tests. Requires that backend-external and backend services be running.
-
-`npm run test:integration`
+The **backend** and **backend-external** have integration tests. Requires that the services be running to run tests.
+```
+npm run test:integration
+```
 
 #### End-to-end
 
-The frontend end-to-end test is performed by playwright.
+The **frontend** and **admin-frontend** end-to-end tests are performed by Playwright.
 
 1. Install playwright tools:
+   ```
+   npx playwright install --with-deps
+   ```
 
-   `npx playwright install --with-deps`
-
-1. Create and populate environment variable file
-
-   '/frontend/.env.playwright'
+1. Create and populate the environment variable files
+   ```
+   /frontend/.env.playwright
+   /admin-frontend/.env.playwright
+   ```
 
 1. Run the tests:
+   ```
+   npm run e2e
+   ```
 
-   `npm run e2e`
 ## Hotfix Process
 
 ```mermaid
