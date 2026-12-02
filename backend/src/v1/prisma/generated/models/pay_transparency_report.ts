@@ -54,6 +54,7 @@ export type Pay_transparency_reportMinAggregateOutputType = {
   data_constraints: string | null
   is_unlocked: boolean | null
   reporting_year: runtime.Decimal | null
+  company_address_override: string | null
   report_unlock_date: Date | null
   admin_user_id: string | null
   admin_modified_date: Date | null
@@ -79,6 +80,7 @@ export type Pay_transparency_reportMaxAggregateOutputType = {
   data_constraints: string | null
   is_unlocked: boolean | null
   reporting_year: runtime.Decimal | null
+  company_address_override: string | null
   report_unlock_date: Date | null
   admin_user_id: string | null
   admin_modified_date: Date | null
@@ -104,6 +106,7 @@ export type Pay_transparency_reportCountAggregateOutputType = {
   data_constraints: number
   is_unlocked: number
   reporting_year: number
+  company_address_override: number
   report_unlock_date: number
   admin_user_id: number
   admin_modified_date: number
@@ -141,6 +144,7 @@ export type Pay_transparency_reportMinAggregateInputType = {
   data_constraints?: true
   is_unlocked?: true
   reporting_year?: true
+  company_address_override?: true
   report_unlock_date?: true
   admin_user_id?: true
   admin_modified_date?: true
@@ -166,6 +170,7 @@ export type Pay_transparency_reportMaxAggregateInputType = {
   data_constraints?: true
   is_unlocked?: true
   reporting_year?: true
+  company_address_override?: true
   report_unlock_date?: true
   admin_user_id?: true
   admin_modified_date?: true
@@ -191,6 +196,7 @@ export type Pay_transparency_reportCountAggregateInputType = {
   data_constraints?: true
   is_unlocked?: true
   reporting_year?: true
+  company_address_override?: true
   report_unlock_date?: true
   admin_user_id?: true
   admin_modified_date?: true
@@ -303,6 +309,7 @@ export type Pay_transparency_reportGroupByOutputType = {
   data_constraints: string | null
   is_unlocked: boolean
   reporting_year: runtime.Decimal
+  company_address_override: string | null
   report_unlock_date: Date | null
   admin_user_id: string | null
   admin_modified_date: Date | null
@@ -351,6 +358,7 @@ export type pay_transparency_reportWhereInput = {
   data_constraints?: Prisma.StringNullableFilter<"pay_transparency_report"> | string | null
   is_unlocked?: Prisma.BoolFilter<"pay_transparency_report"> | boolean
   reporting_year?: Prisma.DecimalFilter<"pay_transparency_report"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.StringNullableFilter<"pay_transparency_report"> | string | null
   report_unlock_date?: Prisma.DateTimeNullableFilter<"pay_transparency_report"> | Date | string | null
   admin_user_id?: Prisma.UuidNullableFilter<"pay_transparency_report"> | string | null
   admin_modified_date?: Prisma.DateTimeNullableFilter<"pay_transparency_report"> | Date | string | null
@@ -385,6 +393,7 @@ export type pay_transparency_reportOrderByWithRelationInput = {
   data_constraints?: Prisma.SortOrderInput | Prisma.SortOrder
   is_unlocked?: Prisma.SortOrder
   reporting_year?: Prisma.SortOrder
+  company_address_override?: Prisma.SortOrderInput | Prisma.SortOrder
   report_unlock_date?: Prisma.SortOrderInput | Prisma.SortOrder
   admin_user_id?: Prisma.SortOrderInput | Prisma.SortOrder
   admin_modified_date?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -423,6 +432,7 @@ export type pay_transparency_reportWhereUniqueInput = Prisma.AtLeast<{
   data_constraints?: Prisma.StringNullableFilter<"pay_transparency_report"> | string | null
   is_unlocked?: Prisma.BoolFilter<"pay_transparency_report"> | boolean
   reporting_year?: Prisma.DecimalFilter<"pay_transparency_report"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.StringNullableFilter<"pay_transparency_report"> | string | null
   report_unlock_date?: Prisma.DateTimeNullableFilter<"pay_transparency_report"> | Date | string | null
   admin_user_id?: Prisma.UuidNullableFilter<"pay_transparency_report"> | string | null
   admin_modified_date?: Prisma.DateTimeNullableFilter<"pay_transparency_report"> | Date | string | null
@@ -457,6 +467,7 @@ export type pay_transparency_reportOrderByWithAggregationInput = {
   data_constraints?: Prisma.SortOrderInput | Prisma.SortOrder
   is_unlocked?: Prisma.SortOrder
   reporting_year?: Prisma.SortOrder
+  company_address_override?: Prisma.SortOrderInput | Prisma.SortOrder
   report_unlock_date?: Prisma.SortOrderInput | Prisma.SortOrder
   admin_user_id?: Prisma.SortOrderInput | Prisma.SortOrder
   admin_modified_date?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -490,6 +501,7 @@ export type pay_transparency_reportScalarWhereWithAggregatesInput = {
   data_constraints?: Prisma.StringNullableWithAggregatesFilter<"pay_transparency_report"> | string | null
   is_unlocked?: Prisma.BoolWithAggregatesFilter<"pay_transparency_report"> | boolean
   reporting_year?: Prisma.DecimalWithAggregatesFilter<"pay_transparency_report"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.StringNullableWithAggregatesFilter<"pay_transparency_report"> | string | null
   report_unlock_date?: Prisma.DateTimeNullableWithAggregatesFilter<"pay_transparency_report"> | Date | string | null
   admin_user_id?: Prisma.UuidNullableWithAggregatesFilter<"pay_transparency_report"> | string | null
   admin_modified_date?: Prisma.DateTimeNullableWithAggregatesFilter<"pay_transparency_report"> | Date | string | null
@@ -511,6 +523,7 @@ export type pay_transparency_reportCreateInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -544,6 +557,7 @@ export type pay_transparency_reportUncheckedCreateInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -569,6 +583,7 @@ export type pay_transparency_reportUpdateInput = {
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -602,6 +617,7 @@ export type pay_transparency_reportUncheckedUpdateInput = {
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -631,6 +647,7 @@ export type pay_transparency_reportCreateManyInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -652,6 +669,7 @@ export type pay_transparency_reportUpdateManyMutationInput = {
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -676,6 +694,7 @@ export type pay_transparency_reportUncheckedUpdateManyInput = {
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -723,6 +742,7 @@ export type pay_transparency_reportCountOrderByAggregateInput = {
   data_constraints?: Prisma.SortOrder
   is_unlocked?: Prisma.SortOrder
   reporting_year?: Prisma.SortOrder
+  company_address_override?: Prisma.SortOrder
   report_unlock_date?: Prisma.SortOrder
   admin_user_id?: Prisma.SortOrder
   admin_modified_date?: Prisma.SortOrder
@@ -753,6 +773,7 @@ export type pay_transparency_reportMaxOrderByAggregateInput = {
   data_constraints?: Prisma.SortOrder
   is_unlocked?: Prisma.SortOrder
   reporting_year?: Prisma.SortOrder
+  company_address_override?: Prisma.SortOrder
   report_unlock_date?: Prisma.SortOrder
   admin_user_id?: Prisma.SortOrder
   admin_modified_date?: Prisma.SortOrder
@@ -778,6 +799,7 @@ export type pay_transparency_reportMinOrderByAggregateInput = {
   data_constraints?: Prisma.SortOrder
   is_unlocked?: Prisma.SortOrder
   reporting_year?: Prisma.SortOrder
+  company_address_override?: Prisma.SortOrder
   report_unlock_date?: Prisma.SortOrder
   admin_user_id?: Prisma.SortOrder
   admin_modified_date?: Prisma.SortOrder
@@ -1078,6 +1100,7 @@ export type pay_transparency_reportCreateWithoutEmployee_count_rangeInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1109,6 +1132,7 @@ export type pay_transparency_reportUncheckedCreateWithoutEmployee_count_rangeInp
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1167,6 +1191,7 @@ export type pay_transparency_reportScalarWhereInput = {
   data_constraints?: Prisma.StringNullableFilter<"pay_transparency_report"> | string | null
   is_unlocked?: Prisma.BoolFilter<"pay_transparency_report"> | boolean
   reporting_year?: Prisma.DecimalFilter<"pay_transparency_report"> | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.StringNullableFilter<"pay_transparency_report"> | string | null
   report_unlock_date?: Prisma.DateTimeNullableFilter<"pay_transparency_report"> | Date | string | null
   admin_user_id?: Prisma.UuidNullableFilter<"pay_transparency_report"> | string | null
   admin_modified_date?: Prisma.DateTimeNullableFilter<"pay_transparency_report"> | Date | string | null
@@ -1188,6 +1213,7 @@ export type pay_transparency_reportCreateWithoutNaics_code_pay_transparency_repo
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1219,6 +1245,7 @@ export type pay_transparency_reportUncheckedCreateWithoutNaics_code_pay_transpar
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1270,6 +1297,7 @@ export type pay_transparency_reportCreateWithoutPay_transparency_calculated_data
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1302,6 +1330,7 @@ export type pay_transparency_reportUncheckedCreateWithoutPay_transparency_calcul
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1342,6 +1371,7 @@ export type pay_transparency_reportUpdateWithoutPay_transparency_calculated_data
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1374,6 +1404,7 @@ export type pay_transparency_reportUncheckedUpdateWithoutPay_transparency_calcul
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1398,6 +1429,7 @@ export type pay_transparency_reportCreateWithoutPay_transparency_companyInput = 
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1429,6 +1461,7 @@ export type pay_transparency_reportUncheckedCreateWithoutPay_transparency_compan
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1480,6 +1513,7 @@ export type pay_transparency_reportCreateWithoutPay_transparency_userInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1511,6 +1545,7 @@ export type pay_transparency_reportUncheckedCreateWithoutPay_transparency_userIn
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1562,6 +1597,7 @@ export type pay_transparency_reportCreateWithoutReport_historyInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1594,6 +1630,7 @@ export type pay_transparency_reportUncheckedCreateWithoutReport_historyInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1634,6 +1671,7 @@ export type pay_transparency_reportUpdateWithoutReport_historyInput = {
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1666,6 +1704,7 @@ export type pay_transparency_reportUncheckedUpdateWithoutReport_historyInput = {
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1690,6 +1729,7 @@ export type pay_transparency_reportCreateWithoutAdmin_userInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1722,6 +1762,7 @@ export type pay_transparency_reportUncheckedCreateWithoutAdmin_userInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1772,6 +1813,7 @@ export type pay_transparency_reportCreateWithoutPay_transparency_report_urlInput
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1804,6 +1846,7 @@ export type pay_transparency_reportUncheckedCreateWithoutPay_transparency_report
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1844,6 +1887,7 @@ export type pay_transparency_reportUpdateWithoutPay_transparency_report_urlInput
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1876,6 +1920,7 @@ export type pay_transparency_reportUncheckedUpdateWithoutPay_transparency_report
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1900,6 +1945,7 @@ export type pay_transparency_reportCreateWithoutReport_url_historyInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1932,6 +1978,7 @@ export type pay_transparency_reportUncheckedCreateWithoutReport_url_historyInput
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1972,6 +2019,7 @@ export type pay_transparency_reportUpdateWithoutReport_url_historyInput = {
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2004,6 +2052,7 @@ export type pay_transparency_reportUncheckedUpdateWithoutReport_url_historyInput
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2031,6 +2080,7 @@ export type pay_transparency_reportCreateManyEmployee_count_rangeInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -2052,6 +2102,7 @@ export type pay_transparency_reportUpdateWithoutEmployee_count_rangeInput = {
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2083,6 +2134,7 @@ export type pay_transparency_reportUncheckedUpdateWithoutEmployee_count_rangeInp
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2111,6 +2163,7 @@ export type pay_transparency_reportUncheckedUpdateManyWithoutEmployee_count_rang
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2135,6 +2188,7 @@ export type pay_transparency_reportCreateManyNaics_code_pay_transparency_report_
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -2156,6 +2210,7 @@ export type pay_transparency_reportUpdateWithoutNaics_code_pay_transparency_repo
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2187,6 +2242,7 @@ export type pay_transparency_reportUncheckedUpdateWithoutNaics_code_pay_transpar
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2215,6 +2271,7 @@ export type pay_transparency_reportUncheckedUpdateManyWithoutNaics_code_pay_tran
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2239,6 +2296,7 @@ export type pay_transparency_reportCreateManyPay_transparency_companyInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -2260,6 +2318,7 @@ export type pay_transparency_reportUpdateWithoutPay_transparency_companyInput = 
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2291,6 +2350,7 @@ export type pay_transparency_reportUncheckedUpdateWithoutPay_transparency_compan
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2319,6 +2379,7 @@ export type pay_transparency_reportUncheckedUpdateManyWithoutPay_transparency_co
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2343,6 +2404,7 @@ export type pay_transparency_reportCreateManyPay_transparency_userInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -2364,6 +2426,7 @@ export type pay_transparency_reportUpdateWithoutPay_transparency_userInput = {
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2395,6 +2458,7 @@ export type pay_transparency_reportUncheckedUpdateWithoutPay_transparency_userIn
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2423,6 +2487,7 @@ export type pay_transparency_reportUncheckedUpdateManyWithoutPay_transparency_us
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2448,6 +2513,7 @@ export type pay_transparency_reportCreateManyAdmin_userInput = {
   data_constraints?: string | null
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: string | null
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -2468,6 +2534,7 @@ export type pay_transparency_reportUpdateWithoutAdmin_userInput = {
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2500,6 +2567,7 @@ export type pay_transparency_reportUncheckedUpdateWithoutAdmin_userInput = {
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2528,6 +2596,7 @@ export type pay_transparency_reportUncheckedUpdateManyWithoutAdmin_userInput = {
   data_constraints?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
+  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2601,6 +2670,7 @@ export type pay_transparency_reportSelect<ExtArgs extends runtime.Types.Extensio
   data_constraints?: boolean
   is_unlocked?: boolean
   reporting_year?: boolean
+  company_address_override?: boolean
   report_unlock_date?: boolean
   admin_user_id?: boolean
   admin_modified_date?: boolean
@@ -2636,6 +2706,7 @@ export type pay_transparency_reportSelectCreateManyAndReturn<ExtArgs extends run
   data_constraints?: boolean
   is_unlocked?: boolean
   reporting_year?: boolean
+  company_address_override?: boolean
   report_unlock_date?: boolean
   admin_user_id?: boolean
   admin_modified_date?: boolean
@@ -2666,6 +2737,7 @@ export type pay_transparency_reportSelectUpdateManyAndReturn<ExtArgs extends run
   data_constraints?: boolean
   is_unlocked?: boolean
   reporting_year?: boolean
+  company_address_override?: boolean
   report_unlock_date?: boolean
   admin_user_id?: boolean
   admin_modified_date?: boolean
@@ -2696,6 +2768,7 @@ export type pay_transparency_reportSelectScalar = {
   data_constraints?: boolean
   is_unlocked?: boolean
   reporting_year?: boolean
+  company_address_override?: boolean
   report_unlock_date?: boolean
   admin_user_id?: boolean
   admin_modified_date?: boolean
@@ -2703,7 +2776,7 @@ export type pay_transparency_reportSelectScalar = {
   admin_modified_reason?: boolean
 }
 
-export type pay_transparency_reportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"report_id" | "company_id" | "user_id" | "user_comment" | "employee_count_range_id" | "naics_code" | "report_start_date" | "report_end_date" | "create_date" | "update_date" | "create_user" | "update_user" | "report_status" | "revision" | "data_constraints" | "is_unlocked" | "reporting_year" | "report_unlock_date" | "admin_user_id" | "admin_modified_date" | "admin_last_access_date" | "admin_modified_reason", ExtArgs["result"]["pay_transparency_report"]>
+export type pay_transparency_reportOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"report_id" | "company_id" | "user_id" | "user_comment" | "employee_count_range_id" | "naics_code" | "report_start_date" | "report_end_date" | "create_date" | "update_date" | "create_user" | "update_user" | "report_status" | "revision" | "data_constraints" | "is_unlocked" | "reporting_year" | "company_address_override" | "report_unlock_date" | "admin_user_id" | "admin_modified_date" | "admin_last_access_date" | "admin_modified_reason", ExtArgs["result"]["pay_transparency_report"]>
 export type pay_transparency_reportInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   pay_transparency_calculated_data?: boolean | Prisma.pay_transparency_report$pay_transparency_calculated_dataArgs<ExtArgs>
   admin_user?: boolean | Prisma.pay_transparency_report$admin_userArgs<ExtArgs>
@@ -2762,6 +2835,7 @@ export type $pay_transparency_reportPayload<ExtArgs extends runtime.Types.Extens
     data_constraints: string | null
     is_unlocked: boolean
     reporting_year: runtime.Decimal
+    company_address_override: string | null
     report_unlock_date: Date | null
     admin_user_id: string | null
     admin_modified_date: Date | null
@@ -3216,6 +3290,7 @@ export interface pay_transparency_reportFieldRefs {
   readonly data_constraints: Prisma.FieldRef<"pay_transparency_report", 'String'>
   readonly is_unlocked: Prisma.FieldRef<"pay_transparency_report", 'Boolean'>
   readonly reporting_year: Prisma.FieldRef<"pay_transparency_report", 'Decimal'>
+  readonly company_address_override: Prisma.FieldRef<"pay_transparency_report", 'String'>
   readonly report_unlock_date: Prisma.FieldRef<"pay_transparency_report", 'DateTime'>
   readonly admin_user_id: Prisma.FieldRef<"pay_transparency_report", 'String'>
   readonly admin_modified_date: Prisma.FieldRef<"pay_transparency_report", 'DateTime'>

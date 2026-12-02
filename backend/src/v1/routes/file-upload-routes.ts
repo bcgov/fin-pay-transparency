@@ -15,6 +15,10 @@ fileUploadRouter.post(
   [
     body('companyName').exists().isString(),
     body('companyAddress').exists().isString(),
+    body('companyAddressOverride')
+      .optional({ nullable: true })
+      .isString()
+      .isLength({ max: 1000 }),
     body('naicsCode').exists().isString(),
     body('employeeCountRangeId').exists().isString(),
     body('startDate').exists().isString(),

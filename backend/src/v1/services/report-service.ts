@@ -1064,9 +1064,11 @@ const reportService = {
 
     const reportData = {
       companyName: report.pay_transparency_company.company_name,
-      companyAddress: reportServicePrivate.formatCompanyAddress(
-        report?.pay_transparency_company,
-      ),
+      companyAddress:
+        report?.company_address_override ??
+        reportServicePrivate.formatCompanyAddress(
+          report?.pay_transparency_company,
+        ),
       reportingYear: report.reporting_year,
       reportStartDate: LocalDate.from(
         nativeJs(report.report_start_date, ZoneId.UTC),
@@ -1334,6 +1336,8 @@ const reportService = {
             report_end_date: full_report_to_publish.report_end_date,
             user_comment: full_report_to_publish.user_comment,
             data_constraints: full_report_to_publish.data_constraints,
+            company_address_override:
+              full_report_to_publish.company_address_override,
             revision:
               Number.parseInt(existing_published_report.revision as any) + 1,
             pay_transparency_user: {
@@ -1443,6 +1447,7 @@ const reportService = {
         report_status: true,
         revision: true,
         data_constraints: true,
+        company_address_override: true,
         is_unlocked: true,
         create_date: true,
         company_id: true,

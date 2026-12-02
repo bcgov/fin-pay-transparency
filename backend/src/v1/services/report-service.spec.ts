@@ -196,6 +196,7 @@ describe('getReportData', () => {
       const mockReportId = mockReportInDB.report_id;
       const mockReportAndCalculations: ReportAndCalculations = {
         report: {
+          company_address_override: 'Overridden address',
           pay_transparency_company: {
             company_name: 'Mock company',
             address_line1: '123 main st.',
@@ -239,6 +240,7 @@ describe('getReportData', () => {
       ).format(DISPLAY_REPORT_DATE_FORMAT);
       expect(reportData.reportStartDate).toBe(expectedStartDate);
       expect(reportData.reportEndDate).toBe(expectedEndDate);
+      expect(reportData.companyAddress).toBe('Overridden address');
     });
   });
   describe('when all of the calculations are suppressed', () => {
@@ -949,6 +951,7 @@ describe('publishReport', () => {
       mockReportFindFirst.mockResolvedValue(mockPublishedReportInDb);
       mockReportFindUnique.mockResolvedValue({
         ...mockPublishedReportInDb,
+        company_address_override: 'Draft address override',
         pay_transparency_calculated_data: [],
       });
       vi.spyOn(
@@ -985,6 +988,9 @@ describe('publishReport', () => {
       // publishReport(...)
       expect(updateStatement.where.report_id).toBe(
         mockPublishedReportInDb.report_id,
+      );
+      expect(updateStatement.data.company_address_override).toBe(
+        'Draft address override',
       );
 
       // Expect the update date to be approximately equal to the current date

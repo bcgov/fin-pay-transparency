@@ -18,4 +18,5 @@ export interface IReport {
   user_comment: string | null;
   data_constraints: string | null;
   report_url: string | null;
+  company_address_override: string | null;
 }
