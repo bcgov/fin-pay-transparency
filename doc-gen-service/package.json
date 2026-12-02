@@ -87,5 +87,8 @@
   },
   "prettier": {
     "singleQuote": true
+  },
+  "allowScripts": {
+    "puppeteer@24.43.1": true
   }
 }

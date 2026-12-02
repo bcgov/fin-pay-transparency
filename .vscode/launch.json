@@ -139,6 +139,7 @@
       "name": "Open All URLs (No Debugging)",
       "type": "chrome",
       "request": "launch",
+      "preLaunchTask": "Wait for application servers",
       "runtimeArgs": [
         "--new-window",
         "http://localhost:8081",
