@@ -136,10 +136,30 @@
       }
     },
     {
-      "name": "Open All URLs (No Debugging)",
+      "name": "Open All URLs (Wait for ports)",
       "type": "chrome",
       "request": "launch",
       "preLaunchTask": "Wait for application servers",
+      "runtimeArgs": [
+        "--new-window",
+        "http://localhost:8081",
+        "http://localhost:8084",
+        "http://localhost:3002/api/V1/docs"
+      ],
+      "presentation": {
+        "hidden": true,
+        "group": "Browser",
+        "order": 1
+      },
+      "resolveSourceMapLocations": [ // This is a hack to get rid of some warnings
+        "${workspaceFolder}/**",
+        "!**/node_modules/**"
+      ]
+    },
+    {
+      "name": "Open All URLs (No Debugging)",
+      "type": "chrome",
+      "request": "launch",
       "runtimeArgs": [
         "--new-window",
         "http://localhost:8081",
@@ -176,7 +196,7 @@
         "Admin-Frontend Server",
         "DocGenService Server",
         "ClamAV Server",
-        "Open All URLs (No Debugging)"
+        "Open All URLs (Wait for ports)"
       ],
       "stopAll": true,
       "presentation": {

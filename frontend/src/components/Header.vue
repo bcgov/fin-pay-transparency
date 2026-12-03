@@ -9,15 +9,11 @@
           class="logo"
           alt="B.C. Government Logo"
         />
-        <v-toolbar-title
-          ><h3
-            data-testid="header-title"
-            class="mainTitle"
-            style="color: rgb(32, 31, 30)"
-          >
+        <v-toolbar-title>
+          <h3 data-testid="header-title" class="mainTitle on-surface">
             {{ appTitle }}
-          </h3></v-toolbar-title
-        >
+          </h3>
+        </v-toolbar-title>
       </a>
 
       <v-spacer />
@@ -31,7 +27,6 @@
         <template #activator="{ props }">
           <v-btn
             id="header-account-button"
-            color="rgb(32, 31, 30)"
             v-bind="props"
             arial-label="User profile"
             icon="fa fa-user"

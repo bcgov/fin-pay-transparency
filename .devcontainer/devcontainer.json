@@ -57,12 +57,13 @@
     "source=${localWorkspaceFolderBasename}-clamav-service-node_modules,target=${containerWorkspaceFolder}/clamav-service/node_modules,type=volume",
     "source=${localWorkspaceFolderBasename}-vuetify-theme-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/node_modules,type=volume",
     "source=${localWorkspaceFolderBasename}-react-components-demo-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/demos/bcgov-react-components-demo/node_modules,type=volume",
-    "source=${localWorkspaceFolderBasename}-vuetify-style-demo-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/demos/bcgov-vuetify-style-demo/node_modules,type=volume",
+    "source=${localWorkspaceFolderBasename}-vuetify-style-demo-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/demos/bcgov-vuetify-style-demo/node_modules,type=volume"
   ],
   "remoteUser": "node",
   "postCreateCommand": {
-    "Finish setting up mounts": "sudo chown node:node frontend/node_modules admin-frontend/node_modules backend/node_modules backend-external/node_modules doc-gen-service/node_modules clamav-service/node_modules packages/@bcgov_vuetify-theme/node_modules packages/@bcgov_vuetify-theme/demos/bcgov-react-components-demo/node_modules packages/@bcgov_vuetify-theme/demos/bcgov-vuetify-style-demo/node_modules",
-    "Alias `pwsh` as `powershell` so VS Code tasks work in the container": "sudo ln -sfn \"$(command -v pwsh)\" /usr/local/bin/powershell",
-    "Install Playwright browser runtime dependencies": "npx -y playwright install-deps"
+    "Finish setting up package mounts": "sudo chown node:node packages/@bcgov_vuetify-theme/node_modules packages/@bcgov_vuetify-theme/demos/bcgov-react-components-demo/node_modules packages/@bcgov_vuetify-theme/demos/bcgov-vuetify-style-demo/node_modules",
+    "Install dependencies for common projects": "printf '%s\\n' admin-frontend backend backend-external doc-gen-service clamav-service | xargs -P 5 -I {} sh -c 'sudo chown node:node \"$1/node_modules\" && npm ci --prefix \"$1\"' sh {}",
+    "Install `frontend` dependencies and Playwright": "sudo chown node:node frontend/node_modules && cd frontend && npm ci && npx playwright install --with-deps",
+    "Alias `pwsh` as `powershell` so VS Code tasks will work in the container": "sudo ln -sfn \"$(command -v pwsh)\" /usr/local/bin/powershell"
   }
 }
