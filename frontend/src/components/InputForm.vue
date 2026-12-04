@@ -31,18 +31,6 @@
         </v-col>
       </v-row>
       <div>
-        <v-row>
-          <v-col cols="12">
-            <v-banner
-              border
-              class="text-bcds-text-secondary justify-center"
-              style="border-color: var(--bcds-typography-color-secondary)"
-            >
-              Disclaimer: This tool relies on the employer supplying accurate
-              and complete payroll data in order to calculate pay gaps.
-            </v-banner>
-          </v-col>
-        </v-row>
         <v-row class="mt-6" density="compact">
           <v-col class="text-body-large font-weight-bold"> Employer </v-col>
         </v-row>

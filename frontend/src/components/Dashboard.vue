@@ -10,7 +10,7 @@
     </v-row>
     <v-row class="mb-4">
       <v-col lg="8" cols="12" class="d-flex flex-column">
-        <div class="mb-12">
+        <div class="mb-6">
           <p class="mt-4 mb-4">
             This tool will help you generate a Pay Transparency report in
             compliance with the
@@ -39,13 +39,19 @@
             Need an example? Click <a href="SampleCsv.csv" download>here</a> to
             view a sample CSV file.
           </p>
+          <v-banner
+            border
+            class="mb-6 text-bcds-text-secondary justify-center"
+            style="border-color: var(--bcds-typography-color-secondary)"
+          >
+            Disclaimer: This tool relies on the employer supplying accurate and
+            complete payroll data in order to calculate pay gaps. This
+            application does not collect, record, or publish personal
+            information.
+          </v-banner>
           <v-btn-primary class="ma-0" to="generate-report-form">
             Upload your CSV here
           </v-btn-primary>
-          <p class="text-body-small">
-            This application does not collect, record or publish personal
-            information.
-          </p>
         </div>
 
         <v-card class="rounded-lg flex-grow-1" min-height="230px">
