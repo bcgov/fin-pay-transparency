@@ -1,11 +1,28 @@
 {
   auto_https off
   admin 0.0.0.0:3003
+  order coraza_waf first
   servers {
     metrics
   }
 }
 :3000 {
+  coraza_waf {
+    load_owasp_crs
+    directives `
+      Include @coraza.conf-recommended
+      Include @crs-setup.conf.example
+      # Allow the admin API methods per route without disabling CRS method enforcement.
+      SecRule REQUEST_METHOD "@streq PUT" "id:10001,phase:1,pass,nolog,t:none,chain"
+        SecRule REQUEST_URI "@rx ^/admin-api/v1/announcements/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?:[?].*)?$" "t:none,setvar:'tx.allowed_methods=GET HEAD POST OPTIONS PUT'"
+      SecRule REQUEST_METHOD "@streq PATCH" "id:10002,phase:1,pass,nolog,t:none,chain"
+        SecRule REQUEST_URI "@rx ^/admin-api/v1/(?:announcements|(?:reports|users|user-invites)/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})(?:[?].*)?$" "t:none,setvar:'tx.allowed_methods=GET HEAD POST OPTIONS PATCH'"
+      SecRule REQUEST_METHOD "@streq DELETE" "id:10003,phase:1,pass,nolog,t:none,chain"
+        SecRule REQUEST_URI "@rx ^/admin-api/v1/(?:users|user-invites)/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?:[?].*)?$" "t:none,setvar:'tx.allowed_methods=GET HEAD POST OPTIONS DELETE'"
+      Include @owasp_crs/*.conf
+      SecRuleEngine DetectionOnly
+    `
+  }
   log {
     output stdout
     format console {
