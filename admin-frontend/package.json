@@ -75,6 +75,7 @@
     "stylus": "^0.64.0",
     "typescript-eslint": "^8.46.3",
     "vite": "^7.0.6",
+    "vite-plugin-vuetify": "^2.1.3",
     "vitest": "^4.0.0"
   },
   "browserslist": [
