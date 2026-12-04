@@ -142,8 +142,11 @@ backend/session-path
 **/test-report.xml
 **/.DS_Store
 
+# misc
 .scannerwork
 sonar-project.properties
 .pub
 .idea
 *.user/
+devcontainer-lock.json
+devcontainer.local.json

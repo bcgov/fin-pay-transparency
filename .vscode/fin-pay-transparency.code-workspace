@@ -49,7 +49,8 @@
     "search.exclude": {
       // prisma has generated code which shouldn't be touched, no point in searching for them
       "**/prisma/generated/**": true,
-      "**/prisma/views/**": true
+      "**/prisma/views/**": true,
+      "**/test-report.xml": true
     },
     "prisma.hidePrisma6Prompts": true,
   }

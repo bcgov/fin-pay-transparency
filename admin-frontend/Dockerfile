@@ -5,7 +5,8 @@ RUN xcaddy build v2.11.4 \
 # Build static files
 FROM node:24-alpine AS build
 WORKDIR /app
-COPY . .
+COPY packages ../packages
+COPY admin-frontend .
 RUN npm ci --ignore-scripts && \
     npm run build
 
@@ -15,7 +16,7 @@ FROM caddy:2.11.4-alpine
 # Copy static files and config
 COPY --from=caddy-builder /usr/bin/caddy /usr/bin/caddy
 COPY --from=build /app/dist /app/dist
-COPY Caddyfile /etc/caddy/Caddyfile
+COPY --from=build /app/Caddyfile /etc/caddy/Caddyfile
 
 # Packages and caddy format
 RUN apk add --no-cache ca-certificates && \
