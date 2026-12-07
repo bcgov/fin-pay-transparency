@@ -20,7 +20,7 @@
       SecRule REQUEST_METHOD "@streq DELETE" "id:10003,phase:1,pass,nolog,t:none,chain"
         SecRule REQUEST_URI "@rx ^/admin-api/v1/(?:users|user-invites)/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?:[?].*)?$" "t:none,setvar:'tx.allowed_methods=GET HEAD POST OPTIONS DELETE'"
       Include @owasp_crs/*.conf
-      SecRuleEngine DetectionOnly
+      SecRuleEngine On
     `
   }
   log {

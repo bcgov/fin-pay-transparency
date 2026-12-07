@@ -16,7 +16,7 @@
       SecRule REQUEST_METHOD "@streq PUT" "id:10001,phase:1,pass,nolog,t:none,chain"
         SecRule REQUEST_URI "@rx ^/api/v1/report/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(?:[?].*)?$" "t:none,setvar:'tx.allowed_methods=GET HEAD POST OPTIONS PUT'"
       Include @owasp_crs/*.conf
-      SecRuleEngine DetectionOnly
+      SecRuleEngine On
     `
   }
   log {
