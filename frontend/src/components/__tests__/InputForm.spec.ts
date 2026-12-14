@@ -433,7 +433,12 @@ describe('InputForm', () => {
       employeeCountRanges: mockEmployeeCountRanges,
     } as any);
 
-    expect(wrapper.findAll('input[type="radio"]').length).toBe(1);
+    const employeeCountRangeComponent = wrapper.findComponent({
+      ref: 'employeeCountRange',
+    });
+    expect(
+      employeeCountRangeComponent.findAll('input[type="radio"]').length,
+    ).toBe(1);
   });
 
   it("Form control for 'NAICS Code' is populated with the expected options", async () => {

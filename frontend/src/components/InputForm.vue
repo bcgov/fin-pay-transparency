@@ -56,7 +56,9 @@
       </v-row>
       <!-- Address -->
       <v-row>
-        <v-col class="text-body-large font-weight-bold"> Report address </v-col>
+        <v-col>
+          <FormFieldLabel text="Report address" required />
+        </v-col>
       </v-row>
       <v-row density="compact">
         <v-col>
@@ -87,32 +89,14 @@
       <!-- NAICS Code -->
       <v-row>
         <v-col>
-          <div class="text-body-large font-weight-bold">
-            <label
-              for="naicsCode"
-              color="error"
-              :class="{ 'text-error': isSubmit && !naicsCode }"
-            >
-              NAICS Code
-            </label>
-            <span class="text-error font-weight-bold text-title-large">*</span>
-            <v-tooltip
-              id="naics-tooltip"
-              text="The North American Industry Classification System (NAICS) code represents a sector; select the one that best represents your employer. If your employer is composed of multiple sectors, select the code that covers the majority of employees."
-              :width="$vuetify.display.xs ? $vuetify.display.width : '50%'"
-            >
-              <template #activator="{ props }">
-                <v-icon-btn
-                  v-bind="props"
-                  variant="text"
-                  icon="fa:fas fa-circle-info"
-                  size="small"
-                  color="primary"
-                  aria-label="More Information"
-                />
-              </template>
-            </v-tooltip>
-          </div>
+          <FormFieldLabel
+            text="NAICS Code"
+            html-for="naicsCode"
+            required
+            :error="isSubmit && !naicsCode"
+            tooltip="The North American Industry Classification System (NAICS) code represents a sector; select the one that best represents your employer. If your employer is composed of multiple sectors, select the code that covers the majority of employees."
+            tooltip-id="naics-tooltip"
+          />
         </v-col>
       </v-row>
       <v-row density="compact">
@@ -135,31 +119,15 @@
       <!-- Employee Count Range -->
       <v-row>
         <v-col>
-          <div class="text-body-large font-weight-bold">
-            <span
-              id="employeeCountRange-label"
-              :class="{ 'text-error': isSubmit && !employeeCountRange }"
-            >
-              Employee Count Range
-            </span>
-            <span class="text-error font-weight-bold text-title-large">*</span>
-            <v-tooltip
-              id="employee-count-tooltip"
-              text="Select the range closest to the number of employees employed as of January 1st of the year for which your report is being prepared."
-              :width="$vuetify.display.xs ? $vuetify.display.width : '50%'"
-            >
-              <template #activator="{ props }">
-                <v-icon-btn
-                  v-bind="props"
-                  variant="text"
-                  icon="fa:fas fa-circle-info"
-                  size="small"
-                  color="primary"
-                  aria-label="More Information"
-                />
-              </template>
-            </v-tooltip>
-          </div>
+          <FormFieldLabel
+            text="Employee Count Range"
+            html-for="employeeCountRange"
+            label-id="employeeCountRange-label"
+            required
+            :error="isSubmit && !employeeCountRange"
+            tooltip="Select the range closest to the number of employees employed as of January 1st of the year for which your report is being prepared."
+            tooltip-id="employee-count-tooltip"
+          />
         </v-col>
       </v-row>
       <v-row density="compact">
@@ -187,33 +155,16 @@
         <v-col cols="12" sm="4" md="3">
           <v-row>
             <v-col>
-              <div class="text-body-large font-weight-bold text-no-wrap">
-                <label
-                  for="reportYear"
-                  :class="{ 'text-disabled': mode == ReportMode.Edit }"
-                >
-                  Reporting Year:
-                </label>
-                <span class="text-error font-weight-bold text-title-large"
-                  >**</span
-                >
-                <v-tooltip
-                  id="reporting-year-tooltip"
-                  text="Reporting employers are required to submit pay transparency reports by November 1st of each year. Select the year you are submitting a report for."
-                  :width="$vuetify.display.xs ? $vuetify.display.width : '50%'"
-                >
-                  <template #activator="{ props }">
-                    <v-icon-btn
-                      v-bind="props"
-                      variant="text"
-                      icon="fa:fas fa-circle-info"
-                      size="small"
-                      color="primary"
-                      aria-label="More Information"
-                    />
-                  </template>
-                </v-tooltip>
-              </div>
+              <FormFieldLabel
+                text="Reporting Year:"
+                html-for="reportYear"
+                required
+                marker="**"
+                :disabled="mode == ReportMode.Edit"
+                no-wrap
+                tooltip="Reporting employers are required to submit pay transparency reports by November 1st of each year. Select the year you are submitting a report for."
+                tooltip-id="reporting-year-tooltip"
+              />
             </v-col>
           </v-row>
           <v-row gap="4" class="align-end">
@@ -235,40 +186,20 @@
           <!-- Time Period -->
           <v-row gap="4">
             <v-col class="">
-              <div class="text-body-large font-weight-bold">
-                <span
-                  :class="{
-                    'text-error':
-                      isSubmit &&
-                      (!startMonth ||
-                        !startYear ||
-                        !endMonth ||
-                        !endYear ||
-                        !reportYear),
-                  }"
-                >
-                  Time Period
-                </span>
-                <span class="text-error font-weight-bold text-title-large"
-                  >*</span
-                >
-                <v-tooltip
-                  id="time-period-tooltip"
-                  text="The 12-month reporting period can be either the preceding calendar year, or the most recently completed financial year."
-                  :width="$vuetify.display.xs ? $vuetify.display.width : '50%'"
-                >
-                  <template #activator="{ props }">
-                    <v-icon-btn
-                      v-bind="props"
-                      variant="text"
-                      icon="fa:fas fa-circle-info"
-                      size="small"
-                      color="primary"
-                      aria-label="More Information"
-                    />
-                  </template>
-                </v-tooltip>
-              </div>
+              <FormFieldLabel
+                text="Time Period"
+                required
+                :error="
+                  isSubmit &&
+                  (!startMonth ||
+                    !startYear ||
+                    !endMonth ||
+                    !endYear ||
+                    !reportYear)
+                "
+                tooltip="The 12-month reporting period can be either the preceding calendar year, or the most recently completed financial year."
+                tooltip-id="time-period-tooltip"
+              />
             </v-col>
           </v-row>
           <v-row gap="4">
@@ -374,35 +305,14 @@
       <!-- Employer Statement -->
       <v-row>
         <v-col>
-          <div class="text-body-large font-weight-bold">
-            <label
-              for="comments"
-              :class="{
-                'text-error': isSubmit && !isEmployerStatementValid,
-              }"
-            >
-              Employer Statement
-            </label>
-            <v-tooltip
-              id="employer-statement-tooltip"
-              text="Please share any general information about your employer."
-            >
-              <template #activator="{ props }">
-                <v-icon-btn
-                  v-bind="props"
-                  variant="text"
-                  icon="fa:fas fa-circle-info"
-                  size="small"
-                  color="primary"
-                  aria-label="More Information"
-                />
-              </template>
-            </v-tooltip>
-            <span class="text-title-small text-bcds-text-secondary">
-              (Optional: you can return to this page to complete it after
-              viewing your draft report.)
-            </span>
-          </div>
+          <FormFieldLabel
+            text="Employer Statement"
+            html-for="employerStatement"
+            :error="isSubmit && !isEmployerStatementValid"
+            tooltip="Please share any general information about your employer."
+            tooltip-id="employer-statement-tooltip"
+            optional-text="(Optional: you can return to this page to complete it after viewing your draft report.)"
+          />
           <div class="text-title-small text-dark-gray">
             This will appear at the top of your pay transparency report.
           </div>
@@ -427,36 +337,14 @@
       <!-- Data Constraints -->
       <v-row>
         <v-col>
-          <div class="text-body-large font-weight-bold">
-            <label
-              for="dataConstraints"
-              :class="{
-                'text-error': isSubmit && !isDataConstraintsValid,
-              }"
-            >
-              Data Constraints
-            </label>
-            <v-tooltip
-              id="data-constraints-tooltip"
-              text="Please share any relevant information, such as limitations, constraints, or dependencies, that may help explain your payroll data. For example, 'Bonus pay is not offered by [employer name]'."
-              :width="$vuetify.display.xs ? $vuetify.display.width : '50%'"
-            >
-              <template #activator="{ props }">
-                <v-icon-btn
-                  v-bind="props"
-                  variant="text"
-                  icon="fa:fas fa-circle-info"
-                  size="small"
-                  color="primary"
-                  aria-label="More Information"
-                />
-              </template>
-            </v-tooltip>
-            <span class="text-title-small text-bcds-text-secondary">
-              (Optional: you can return to this page to complete it after
-              viewing your draft report.)
-            </span>
-          </div>
+          <FormFieldLabel
+            text="Data Constraints"
+            html-for="dataConstraints"
+            :error="isSubmit && !isDataConstraintsValid"
+            tooltip="Please share any relevant information, such as limitations, constraints, or dependencies, that may help explain your payroll data. For example, 'Bonus pay is not offered by [employer name]'."
+            tooltip-id="data-constraints-tooltip"
+            optional-text="(Optional: you can return to this page to complete it after viewing your draft report.)"
+          />
           <div class="text-title-small text-dark-gray">
             This will appear at the bottom of your pay transparency report.
           </div>
@@ -481,14 +369,13 @@
       <!-- File Upload -->
       <v-row>
         <v-col>
-          <div class="text-body-large font-weight-bold">
-            <label
-              for="csvFile"
-              :class="{ 'text-error': isSubmit && !uploadFileValue }"
-            >
-              File Upload
-            </label>
-            <span class="text-error font-weight-bold text-title-large">*</span>
+          <div>
+            <FormFieldLabel
+              text="File Upload"
+              html-for="csvFile"
+              required
+              :error="isSubmit && !uploadFileValue"
+            />
             <div class="text-title-small text-dark-gray">
               To proceed, upload your employee data in comma-separated value
               (CSV) format. Ensure the CSV file follows the provided
@@ -685,6 +572,7 @@ import Spinner from './Spinner.vue';
 import ReportStepper from './util/ReportStepper/Stepper.vue';
 import RichTextArea from './RichTextArea.vue';
 import AddressSelector from './addressSelector/AddressSelector.vue';
+import FormFieldLabel from './FormFieldLabel.vue';
 import ApiService, { ISubmission } from '../common/apiService';
 import { useCodeStore } from '../store/modules/codeStore';
 import { authStore } from '../store/modules/auth';
@@ -732,6 +620,7 @@ export default {
     ConfirmationDialog,
     RichTextArea,
     AddressSelector,
+    FormFieldLabel,
   },
   async beforeRouteLeave(to, from, next) {
     if (to.fullPath == this.approvedRoute || this.mode != ReportMode.Edit) {

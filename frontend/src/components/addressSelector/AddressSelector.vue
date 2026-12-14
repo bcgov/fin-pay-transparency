@@ -15,7 +15,7 @@
               hide-details
               @click.stop="changeChoice('business')"
             />
-            <div class="ml-8">
+            <div id="companyAddress" class="ml-8">
               {{ sourceAddress || 'No business address available.' }}
             </div>
           </div>
@@ -52,8 +52,13 @@
         <v-expansion-panel-text>
           <v-row>
             <v-col cols="12">
+              <FormFieldLabel
+                text="Street address"
+                html-for="manualStreetAddress"
+                required
+              />
               <v-text-field
-                label="Street address"
+                id="manualStreetAddress"
                 :model-value="manualAddress.street"
                 bg-color="white"
                 hide-details
@@ -61,8 +66,9 @@
               />
             </v-col>
             <v-col cols="12" md="6">
+              <FormFieldLabel text="City" html-for="manualCity" required />
               <v-text-field
-                label="City"
+                id="manualCity"
                 :model-value="manualAddress.city"
                 bg-color="white"
                 hide-details
@@ -70,8 +76,13 @@
               />
             </v-col>
             <v-col cols="12" md="6">
+              <FormFieldLabel
+                text="Province"
+                html-for="manualProvince"
+                required
+              />
               <v-text-field
-                label="Province"
+                id="manualProvince"
                 :model-value="manualAddress.province"
                 bg-color="white"
                 hide-details
@@ -79,8 +90,13 @@
               />
             </v-col>
             <v-col cols="12" md="6">
+              <FormFieldLabel
+                text="Postal code"
+                html-for="manualPostalCode"
+                required
+              />
               <v-text-field
-                label="Postal code"
+                id="manualPostalCode"
                 :model-value="manualAddress.postalCode"
                 bg-color="white"
                 hide-details
@@ -88,8 +104,13 @@
               />
             </v-col>
             <v-col cols="12" md="6">
+              <FormFieldLabel
+                text="Country"
+                html-for="manualCountry"
+                required
+              />
               <v-text-field
-                label="Country"
+                id="manualCountry"
                 :model-value="manualAddress.country"
                 bg-color="white"
                 hide-details
@@ -113,6 +134,7 @@ import {
   type AddressChoice,
   type IManualAddress,
 } from './addressSelector';
+import FormFieldLabel from '../FormFieldLabel.vue';
 
 const props = defineProps<{
   modelValue: string | null;
