@@ -8,7 +8,10 @@ import { createTestPlugins } from '../../test-utils/vuetify';
 import * as components from 'vuetify/components';
 import { authStore } from '../../store/modules/auth';
 import { useCodeStore } from '../../store/modules/codeStore';
-import { ReportMode } from '../../store/modules/reportStepper';
+import {
+  ReportMode,
+  useReportStepperStore,
+} from '../../store/modules/reportStepper';
 import InputForm, { ISubmissionError } from '../InputForm.vue';
 import { CsvService, ParseStatus } from '../../common/csvService';
 import ApiService from '../../common/apiService';
@@ -309,6 +312,73 @@ describe('InputForm', () => {
       expect(wrapper.text()).toContain(
         'Please check the form and correct all errors before submitting.',
       );
+    });
+
+    it('shows error when a custom address field is blank', async () => {
+      await populateAllFields();
+      const reportStepperStore = useReportStepperStore(pinia);
+      await reportStepperStore.$patch({
+        addressChoice: 'custom',
+        manualAddress: {
+          street: '',
+          city: 'Victoria',
+          province: 'BC',
+          postalCode: 'V8V 1X4',
+          country: 'Canada',
+        },
+      });
+
+      await wrapper.find('#submitButton').trigger('submit');
+      await flushPromises();
+
+      expect(errors[0]).toBeInstanceOf(Error);
+      expect(errors[0]?.message).toBe('Form missing required fields');
+      expect(wrapper.find('#reportAddress-label').classes()).toContain(
+        'text-error',
+      );
+      expect(
+        wrapper.find('label[for="manualStreetAddress"]').classes(),
+      ).toContain('text-error');
+    });
+
+    it('submits with a complete custom address', async () => {
+      await populateAllFields();
+      const reportStepperStore = useReportStepperStore(pinia);
+      await reportStepperStore.$patch({
+        addressChoice: 'custom',
+        manualAddress: {
+          street: '',
+          city: '',
+          province: '',
+          postalCode: '',
+          country: '',
+        },
+      });
+
+      const addressSelector = wrapper.findComponent({ ref: 'addressSelector' });
+      await addressSelector
+        .findComponent({ ref: 'manualStreetAddress' })
+        .setValue('123 Main St');
+      await addressSelector
+        .findComponent({ ref: 'manualCity' })
+        .setValue('Victoria');
+      await addressSelector
+        .findComponent({ ref: 'manualProvince' })
+        .setValue('BC');
+      await addressSelector
+        .findComponent({ ref: 'manualPostalCode' })
+        .setValue('V8V 1X4');
+      await addressSelector
+        .findComponent({ ref: 'manualCountry' })
+        .setValue('Canada');
+
+      await wrapper.find('#submitButton').trigger('submit');
+      await flushPromises();
+
+      expect(mockPostSubmission).toHaveBeenCalledTimes(1);
+      expect(mockPostSubmission.mock.calls[0]?.[0]).toMatchObject({
+        companyAddressOverride: '123 Main St, Victoria, BC, Canada, V8V 1X4',
+      });
     });
 
     it('saves a backup draft when submission fails', async () => {

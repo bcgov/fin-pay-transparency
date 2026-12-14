@@ -57,7 +57,12 @@
       <!-- Address -->
       <v-row>
         <v-col>
-          <FormFieldLabel text="Report address" required />
+          <FormFieldLabel
+            text="Report address"
+            label-id="reportAddress-label"
+            required
+            :error="isSubmit && !isCustomAddressValid"
+          />
         </v-col>
       </v-row>
       <v-row density="compact">
@@ -76,6 +81,7 @@
       <v-row density="compact">
         <v-col>
           <AddressSelector
+            ref="addressSelector"
             v-model:choice="addressChoice"
             v-model="selectedAddress"
             v-model:manual-address="manualAddress"
@@ -746,7 +752,21 @@ export default {
       );
     },
     isCustomAddressValid() {
-      return !this.selectedAddress || this.selectedAddress.length <= 1000;
+      if (!this.addressChoice) return false;
+      if (this.addressChoice !== 'custom') return true;
+
+      const requiredAddressFields = [
+        this.manualAddress.street,
+        this.manualAddress.city,
+        this.manualAddress.province,
+        this.manualAddress.postalCode,
+        this.manualAddress.country,
+      ];
+      return (
+        requiredAddressFields.every((value) => !!value?.trim()) &&
+        !!this.selectedAddress &&
+        this.selectedAddress.length <= 1000
+      );
     },
   },
   watch: {

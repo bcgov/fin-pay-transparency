@@ -50,28 +50,36 @@
           />
         </v-expansion-panel-title>
         <v-expansion-panel-text>
-          <v-row>
+          <v-row no-gutters>
             <v-col cols="12">
               <FormFieldLabel
                 text="Street address"
                 html-for="manualStreetAddress"
                 required
+                :error="isSubmit && !manualAddress.street?.trim()"
               />
               <v-text-field
                 id="manualStreetAddress"
+                ref="manualStreetAddress"
                 :model-value="manualAddress.street"
+                :rules="requiredRules"
                 bg-color="white"
-                hide-details
                 @update:model-value="updateAddressField('street', $event)"
               />
             </v-col>
             <v-col cols="12" md="6">
-              <FormFieldLabel text="City" html-for="manualCity" required />
+              <FormFieldLabel
+                text="City"
+                html-for="manualCity"
+                required
+                :error="isSubmit && !manualAddress.city?.trim()"
+              />
               <v-text-field
                 id="manualCity"
+                ref="manualCity"
                 :model-value="manualAddress.city"
+                :rules="requiredRules"
                 bg-color="white"
-                hide-details
                 @update:model-value="updateAddressField('city', $event)"
               />
             </v-col>
@@ -80,12 +88,14 @@
                 text="Province"
                 html-for="manualProvince"
                 required
+                :error="isSubmit && !manualAddress.province?.trim()"
               />
               <v-text-field
                 id="manualProvince"
+                ref="manualProvince"
                 :model-value="manualAddress.province"
+                :rules="requiredRules"
                 bg-color="white"
-                hide-details
                 @update:model-value="updateAddressField('province', $event)"
               />
             </v-col>
@@ -94,12 +104,14 @@
                 text="Postal code"
                 html-for="manualPostalCode"
                 required
+                :error="isSubmit && !manualAddress.postalCode?.trim()"
               />
               <v-text-field
                 id="manualPostalCode"
+                ref="manualPostalCode"
                 :model-value="manualAddress.postalCode"
+                :rules="requiredRules"
                 bg-color="white"
-                hide-details
                 @update:model-value="updateAddressField('postalCode', $event)"
               />
             </v-col>
@@ -108,12 +120,14 @@
                 text="Country"
                 html-for="manualCountry"
                 required
+                :error="isSubmit && !manualAddress.country?.trim()"
               />
               <v-text-field
                 id="manualCountry"
+                ref="manualCountry"
                 :model-value="manualAddress.country"
+                :rules="requiredRules"
                 bg-color="white"
-                hide-details
                 @update:model-value="updateAddressField('country', $event)"
               />
             </v-col>
@@ -138,7 +152,7 @@ import FormFieldLabel from '../FormFieldLabel.vue';
 
 const props = defineProps<{
   modelValue: string | null;
-  choice: AddressChoice;
+  choice: AddressChoice | null;
   sourceAddress: string;
   overrideAddress: string | null | undefined;
   isEditMode: boolean;
@@ -153,6 +167,9 @@ const emit = defineEmits<{
 }>();
 
 const openPanel = ref<AddressChoice | null>(null);
+const requiredRules = [
+  (value: string) => !!value?.trim() || 'Complete this field.',
+];
 
 watch(
   () => props.choice,
@@ -164,7 +181,6 @@ watch(
 
 const addressError = computed(() => {
   if (!props.isSubmit || props.choice !== 'custom') return '';
-  if (!props.modelValue?.trim()) return 'Enter an address to continue.';
   if (props.modelValue && props.modelValue.length > 1000) {
     return 'The combined address must be 1,000 characters or fewer.';
   }
