@@ -19,6 +19,7 @@ export interface ISubmission {
   id?: string;
   companyName: string;
   companyAddress: string;
+  companyAddressOverride: string | null;
   naicsCode: string;
   employeeCountRangeId: string;
   startDate: string;
@@ -42,6 +43,7 @@ export interface IReport {
   employee_count_range_id: string;
   user_comment: string | null;
   data_constraints: string | null;
+  company_address_override: string | null;
 }
 
 // Buffer concurrent requests while refresh token is being acquired

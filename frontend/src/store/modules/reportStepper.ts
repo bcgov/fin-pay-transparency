@@ -2,6 +2,11 @@ import { ref } from 'vue';
 import { defineStore } from 'pinia';
 import ApiService from '../../common/apiService';
 import type { IReport } from '../../common/types';
+import {
+  EMPTY_MANUAL_ADDRESS,
+  type AddressChoice,
+  type IManualAddress,
+} from '../../components/addressSelector/addressSelector';
 
 export type ReportStage = 'UPLOAD' | 'REVIEW' | 'FINAL';
 export enum ReportMode {
@@ -48,7 +53,10 @@ export const useReportStepperStore = defineStore('reportStepper', () => {
   const reportId = ref<string>();
   const reportInfo = ref<IReport>();
   const reportData = ref<IReport>();
+  const publishedAddressOverride = ref<string | null>(); // If there's a published report, store the overide address seperately
   const mode = ref<ReportMode>();
+  const addressChoice = ref<AddressChoice | null>(null);
+  const manualAddress = ref<IManualAddress>({ ...EMPTY_MANUAL_ADDRESS });
 
   const setStage = (value: ReportStage) => {
     stage.value = value;
@@ -59,14 +67,28 @@ export const useReportStepperStore = defineStore('reportStepper', () => {
     stage.value = 'UPLOAD';
     reportId.value = undefined;
     reportData.value = undefined;
+    publishedAddressOverride.value = undefined;
     reportInfo.value = undefined;
+    addressChoice.value = null;
+    manualAddress.value = { ...EMPTY_MANUAL_ADDRESS };
   };
 
-  const setReportInfo = async (report: IReport) => {
+  const setReportInfo = async (
+    report: IReport,
+    replacePublishedAddress: boolean = true,
+  ) => {
     reportId.value = report.report_id;
-    if (report.report_id)
-      reportData.value = await ApiService.getReport(report.report_id);
-    else reportData.value = report;
+    const loadedReport = report.report_id
+      ? await ApiService.getReport(report.report_id)
+      : report;
+    if (!addressChoice.value) {
+      addressChoice.value = loadedReport.company_address_override
+        ? 'existing'
+        : 'business';
+    }
+    reportData.value = loadedReport;
+    if (replacePublishedAddress)
+      publishedAddressOverride.value = loadedReport.company_address_override;
   };
 
   const setMode = (newMode: ReportMode) => {
@@ -78,7 +100,10 @@ export const useReportStepperStore = defineStore('reportStepper', () => {
     reportId,
     reportInfo,
     reportData,
+    publishedAddressOverride,
     mode,
+    addressChoice,
+    manualAddress,
     setStage,
     reset,
     setReportInfo,

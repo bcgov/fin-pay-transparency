@@ -79,3 +79,9 @@ async function downloadAnnouncementResource(
   }
 }
 </script>
+
+<style>
+.icon-align {
+  vertical-align: baseline;
+}
+</style>

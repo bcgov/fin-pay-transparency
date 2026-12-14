@@ -94,6 +94,7 @@ const downloadPdf = async (reportId) => {
 };
 
 const editReport = async () => {
+  ReportStepperStore.reset();
   ReportStepperStore.setMode(ReportMode.Edit);
   await ReportStepperStore.setReportInfo(reportData.value);
   await router.push({ path: 'generate-report-form' });

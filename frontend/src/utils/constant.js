@@ -42,8 +42,6 @@ export const PAGE_TITLES = Object.freeze({
   TOKEN_EXPIRED: 'Token Expired',
 });
 
-const MINISTRY_NAME = 'Ministry of Finance';
-
 export const MAX_REPORT_URL_LEN = 4000;
 
 export const REPORT_STATUS = Object.freeze({
