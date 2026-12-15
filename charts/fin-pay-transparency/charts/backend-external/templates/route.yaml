@@ -6,8 +6,10 @@ metadata:
   labels:
     {{- include "backend-external.labels" . | nindent 4 }}
   name: {{ include "backend-external.fullname" . }}
+  {{- with .Values.route.annotations }}
   annotations:
-    haproxy.router.openshift.io/timeout: 180s
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
 spec:
   host: {{ include "backend-external.fullname" . }}.{{ .Values.global.domain }}
   path: /api

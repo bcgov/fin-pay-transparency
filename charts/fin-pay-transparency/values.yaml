@@ -125,6 +125,11 @@ frontend:
     enabled: true
     host: ""
     verificationPath: ""
+    annotations:
+      haproxy.router.openshift.io/rate-limit-connections: "true"
+      haproxy.router.openshift.io/rate-limit-connections.concurrent-tcp: "100"
+      haproxy.router.openshift.io/rate-limit-connections.rate-http: "200"
+      haproxy.router.openshift.io/rate-limit-connections.rate-tcp: "500"
   service:
     type: ClusterIP
     port: 80
@@ -178,6 +183,11 @@ admin-frontend:
     enabled: true
     host: ""
     verificationPath: ""
+    annotations:
+      haproxy.router.openshift.io/rate-limit-connections: "true"
+      haproxy.router.openshift.io/rate-limit-connections.concurrent-tcp: "100"
+      haproxy.router.openshift.io/rate-limit-connections.rate-http: "200"
+      haproxy.router.openshift.io/rate-limit-connections.rate-tcp: "500"
   service:
     type: ClusterIP
     port: 80
@@ -366,6 +376,13 @@ backend-external:
   replicaCount: 1
   nameOverride: ""
   fullnameOverride: ""
+  route:
+    annotations:
+      haproxy.router.openshift.io/timeout: "180s"
+      haproxy.router.openshift.io/rate-limit-connections: "true"
+      haproxy.router.openshift.io/rate-limit-connections.concurrent-tcp: "100"
+      haproxy.router.openshift.io/rate-limit-connections.rate-http: "200"
+      haproxy.router.openshift.io/rate-limit-connections.rate-tcp: "500"
   image:
     repository: ghcr.io/bcgov/fin-pay-transparency/backend-external
     pullPolicy: Always

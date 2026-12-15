@@ -5,6 +5,10 @@ kind: Route
 metadata:
   labels:
     {{- include "admin-frontend.labels" . | nindent 4 }}
+  {{- with .Values.route.annotations }}
+  annotations:
+    {{- toYaml . | nindent 4 }}
+  {{- end }}
   name: {{ include "admin-frontend.fullname" . }}
 spec:
   host: {{ include "admin-frontend.fullname" . }}.{{ .Values.global.domain }}

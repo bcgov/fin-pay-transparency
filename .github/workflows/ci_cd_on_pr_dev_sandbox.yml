@@ -24,6 +24,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  route-validation:
+    name: Route validation
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Run chart and schema assertions
+        env:
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          python3 -m unittest scripts/tests/test_pr_route_rate_limits.py
+          python3 scripts/test_pr_route_rate_limits.py static \
+            --chart charts/fin-pay-transparency \
+            --values-pr charts/fin-pay-transparency/values-pr.yaml \
+            --release "pay-transparency-pr-$PR_NUMBER"
+
   builds:
     if: (!github.event.pull_request.head.repo.fork)
     uses: ./.github/workflows/.build.yml
@@ -33,7 +48,7 @@ jobs:
 
   deploys:
     name: Deploys
-    needs: [builds]
+    needs: [route-validation, builds]
     uses: ./.github/workflows/.deploy.yml
     secrets: inherit
     with:
@@ -71,3 +86,45 @@ jobs:
     secrets: inherit
     with:
       admin-frontend-url: https://pay-transparency-pr-${{ github.event.number }}-admin-frontend.apps.silver.devops.gov.bc.ca
+
+  route-live-test:
+    name: Route live limit test
+    needs: [deploys, test-integration, test-e2e-admin]
+    runs-on:
+      group: Larger Runners - OpenShift Static-IP
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: bcgov/action-oc-runner@111868d1fc50db0a40417ba321d865ef5c931bbd
+        name: Login to OpenShift
+        with:
+          oc_namespace: ${{ vars.oc_namespace }}
+          oc_server: ${{ vars.oc_server }}
+          oc_token: ${{ secrets.oc_token }}
+          commands: |
+            oc project ${{ vars.oc_namespace }}
+
+      - name: Run bounded live Route limit test
+        env:
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          python3 scripts/test_pr_route_rate_limits.py live \
+            --namespace "${{ vars.oc_namespace }}" \
+            --release "pay-transparency-pr-$PR_NUMBER" \
+            --frontend-url "https://pay-transparency-pr-$PR_NUMBER-frontend.apps.silver.devops.gov.bc.ca" \
+            --admin-frontend-url "https://pay-transparency-pr-$PR_NUMBER-admin-frontend.apps.silver.devops.gov.bc.ca" \
+            --backend-external-url "https://pay-transparency-pr-$PR_NUMBER-backend-external.apps.silver.devops.gov.bc.ca/api" \
+            --http-rate 10 \
+            --tcp-rate 10 \
+            --concurrent-tcp 3
+
+      - name: Restore base PR Route limits
+        if: always()
+        env:
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          python3 scripts/test_pr_route_rate_limits.py restore \
+            --namespace "${{ vars.oc_namespace }}" \
+            --release "pay-transparency-pr-$PR_NUMBER"
