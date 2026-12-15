@@ -149,7 +149,6 @@
               <v-btn-tertiary
                 v-else
                 color="bcds-text-link"
-                size="small"
                 prepend-icon="fa fa-link"
                 @click="startEditingReportUrl(item)"
               >

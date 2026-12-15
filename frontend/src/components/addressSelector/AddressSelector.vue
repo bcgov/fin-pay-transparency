@@ -15,8 +15,23 @@
               hide-details
               @click.stop="changeChoice('business')"
             />
-            <div id="companyAddress" class="ml-8">
+            <div id="companyAddress" class="ml-10">
               {{ sourceAddress || 'No business address available.' }}
+              <v-tooltip
+                text="This address is taken from the Business BCeID account and is only used for this report."
+                :width="$vuetify.display.xs ? $vuetify.display.width : '50%'"
+              >
+                <template #activator="{ props: activatorProps }">
+                  <v-icon-btn
+                    v-bind="activatorProps"
+                    variant="text"
+                    icon="fa:fas fa-circle-info"
+                    size="small"
+                    color="primary"
+                    aria-label="More Information"
+                  />
+                </template>
+              </v-tooltip>
             </div>
           </div>
         </v-expansion-panel-title>
@@ -35,7 +50,7 @@
               hide-details
               @click.stop="changeChoice('existing')"
             />
-            <div class="ml-8">{{ overrideAddress }}</div>
+            <div class="ml-10">{{ overrideAddress }}</div>
           </div>
         </v-expansion-panel-title>
       </v-expansion-panel>
@@ -50,7 +65,7 @@
           />
         </v-expansion-panel-title>
         <v-expansion-panel-text>
-          <v-row no-gutters>
+          <v-row class="gr-0">
             <v-col cols="12">
               <FormFieldLabel
                 text="Street address"
@@ -148,7 +163,7 @@ import {
   type AddressChoice,
   type IManualAddress,
 } from './addressSelector';
-import FormFieldLabel from '../FormFieldLabel.vue';
+import FormFieldLabel from '../util/FormFieldLabel.vue';
 
 const props = defineProps<{
   modelValue: string | null;
@@ -187,7 +202,8 @@ const addressError = computed(() => {
   return '';
 });
 
-function changeChoice(choice: AddressChoice) {
+function changeChoice(choice: AddressChoice | null) {
+  if (!choice) return;
   if (choice === 'existing' && !props.isEditMode) return;
   emit('update:choice', choice);
 

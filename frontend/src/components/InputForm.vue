@@ -8,7 +8,7 @@
             closable
             text="You are now in edit mode. Please note that the reporting year is not editable in this mode."
             color="info"
-            variant="outlined"
+            variant="flat"
           >
           </v-alert>
         </v-col>
@@ -38,19 +38,15 @@
         </v-col>
       </v-row>
       <v-row class="mt-6" density="compact">
-        <v-col class="text-body-large font-weight-bold"> Employer </v-col>
+        <v-col>
+          <FormFieldLabel text="Employer" />
+        </v-col>
       </v-row>
       <v-row density="compact">
         <v-col
           id="companyName"
           class="font-weight-bold text-headline-small d-flex align-center"
         >
-          <v-icon
-            icon="fa:fas fa-user"
-            size="small"
-            color="primary"
-            class="mr-3"
-          />
           {{ companyName }}
         </v-col>
       </v-row>
@@ -578,7 +574,7 @@ import Spinner from './Spinner.vue';
 import ReportStepper from './util/ReportStepper/Stepper.vue';
 import RichTextArea from './RichTextArea.vue';
 import AddressSelector from './addressSelector/AddressSelector.vue';
-import FormFieldLabel from './FormFieldLabel.vue';
+import FormFieldLabel from './util/FormFieldLabel.vue';
 import ApiService, { ISubmission } from '../common/apiService';
 import { useCodeStore } from '../store/modules/codeStore';
 import { authStore } from '../store/modules/auth';
