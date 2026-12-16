@@ -13,37 +13,3 @@ export function humanFileSize(bytes, decimals = 2) {
     Number.parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i]
   );
 }
-
-/**
- * Get extension from file name
- * https://stackoverflow.com/a/12900504
- * ""                            -->   ""
- * "name"                        -->   ""
- * "name.txt"                    -->   "txt"
- * ".htpasswd"                   -->   ""
- * "name.with.many.dots.myext"   -->   "myext"
- * @param {*} fileName
- */
-function getFileExtension(fileName) {
-  return fileName.slice(((fileName.lastIndexOf('.') - 1) >>> 0) + 2);
-}
-
-function getFileExtensionWithDot(fileName) {
-  const extension = getFileExtension(fileName);
-  return extension.length > 0 ? '.' + extension : '';
-}
-
-function getFileNameWithMaxNameLength(
-  fileName,
-  nameLength = 30,
-  extensionLength = 10,
-) {
-  const nameIndex = fileName.lastIndexOf('.') >>> 0;
-  const name = fileName.slice(0, Math.min(nameIndex, nameLength));
-  const extension = getFileExtensionWithDot(fileName).substring(
-    0,
-    extensionLength,
-  );
-
-  return name + extension;
-}

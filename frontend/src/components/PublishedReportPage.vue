@@ -67,6 +67,7 @@ import { onBeforeMount, ref } from 'vue';
 import ApiService from '../common/apiService';
 import { storeToRefs } from 'pinia';
 import { onBeforeRouteLeave, useRouter } from 'vue-router';
+import { IReport } from '../common/types/index.ts';
 
 const router = useRouter();
 const ReportStepperStore = useReportStepperStore();
@@ -94,9 +95,10 @@ const downloadPdf = async (reportId) => {
 };
 
 const editReport = async () => {
+  const report_id = reportId.value ?? '';
   ReportStepperStore.reset();
   ReportStepperStore.setMode(ReportMode.Edit);
-  await ReportStepperStore.setReportInfo(reportData.value);
+  await ReportStepperStore.setReportInfo({ report_id } as IReport);
   await router.push({ path: 'generate-report-form' });
 };
 </script>

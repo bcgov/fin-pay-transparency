@@ -19,7 +19,9 @@
               {{ sourceAddress || 'No business address available.' }}
               <v-tooltip
                 text="This address is taken from the Business BCeID account and is only used for this report."
-                :width="$vuetify.display.xs ? $vuetify.display.width : '50%'"
+                :max-width="
+                  $vuetify.display.xs ? $vuetify.display.width : '50%'
+                "
               >
                 <template #activator="{ props: activatorProps }">
                   <v-icon-btn
@@ -61,7 +63,9 @@
                 :model-value="manualAddress.address_line1"
                 :rules="requiredRules"
                 bg-color="white"
-                @update:model-value="updateAddressField('address_line1', $event)"
+                @update:model-value="
+                  updateAddressField('address_line1', $event)
+                "
               />
             </v-col>
             <v-col cols="12" md="6">

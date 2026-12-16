@@ -10,13 +10,17 @@ import { waitForCodes } from '../utils/report';
 
 export class DashboardPage extends PTPage {
   static path = PagePaths.DASHBOARD;
-  public generateReportButton;
+  public generateReportButton: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.generateReportButton = page.getByRole('link', {
+      name: /Upload your CSV here/i,
+    });
+  }
 
   async setup() {
     await super.setup();
-    this.generateReportButton = await this.instance.getByRole('link', {
-      name: /Upload your CSV here/i,
-    });
     await expect(this.generateReportButton).toBeVisible();
   }
 
@@ -27,7 +31,7 @@ export class DashboardPage extends PTPage {
       await this.instance.waitForURL(PagePaths.GENERATE_REPORT);
       await expect(
         this.instance.getByText(
-          'Disclaimer: This tool relies on the employer supplying accurate and complete payroll data in order to calculate pay gaps.',
+          "Changing the report address will not update your business's official address.",
         ),
       ).toBeVisible();
     });

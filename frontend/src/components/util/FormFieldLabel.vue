@@ -25,7 +25,7 @@
       v-if="tooltip"
       :id="tooltipId"
       :text="tooltip"
-      :width="$vuetify.display.xs ? $vuetify.display.width : '50%'"
+      :max-width="$vuetify.display.xs ? $vuetify.display.width : '50%'"
     >
       <template #activator="{ props }">
         <v-icon-btn
