@@ -119,7 +119,13 @@ describe('saveSubmissionAsReport', () => {
       const existingReport = null;
       const submissionWithAddressOverride = {
         ...mockValidSubmission,
-        companyAddressOverride: 'Overridden address',
+        companyAddressOverride: {
+          address_line1: 'Overridden address',
+          city: 'Victoria',
+          province: 'BC',
+          postal_code: 'V8V 1X4',
+          country: 'Canada',
+        },
       };
       const newReport = {
         report_id: '1',
@@ -139,7 +145,7 @@ describe('saveSubmissionAsReport', () => {
       expect(prisma.pay_transparency_report.findFirst).toHaveBeenCalledTimes(1);
       expect(prisma.pay_transparency_report.create).toHaveBeenCalledWith({
         data: expect.objectContaining({
-          company_address_override: 'Overridden address',
+          company_address_override: submissionWithAddressOverride.companyAddressOverride,
         }),
       });
     });

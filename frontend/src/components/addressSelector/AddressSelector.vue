@@ -37,24 +37,6 @@
         </v-expansion-panel-title>
       </v-expansion-panel>
 
-      <v-expansion-panel
-        v-if="isEditMode && overrideAddress"
-        value="existing"
-        readonly
-      >
-        <v-expansion-panel-title :hide-actions="true">
-          <div class="address-panel-title">
-            <v-radio
-              value="existing"
-              label="Report address"
-              hide-details
-              @click.stop="changeChoice('existing')"
-            />
-            <div class="ml-10">{{ overrideAddress }}</div>
-          </div>
-        </v-expansion-panel-title>
-      </v-expansion-panel>
-
       <v-expansion-panel value="custom">
         <v-expansion-panel-title>
           <v-radio
@@ -71,15 +53,15 @@
                 text="Street address"
                 html-for="manualStreetAddress"
                 required
-                :error="isSubmit && !manualAddress.street?.trim()"
+                :error="isSubmit && !manualAddress.address_line1?.trim()"
               />
               <v-text-field
                 id="manualStreetAddress"
                 ref="manualStreetAddress"
-                :model-value="manualAddress.street"
+                :model-value="manualAddress.address_line1"
                 :rules="requiredRules"
                 bg-color="white"
-                @update:model-value="updateAddressField('street', $event)"
+                @update:model-value="updateAddressField('address_line1', $event)"
               />
             </v-col>
             <v-col cols="12" md="6">
@@ -119,15 +101,15 @@
                 text="Postal code"
                 html-for="manualPostalCode"
                 required
-                :error="isSubmit && !manualAddress.postalCode?.trim()"
+                :error="isSubmit && !manualAddress.postal_code?.trim()"
               />
               <v-text-field
                 id="manualPostalCode"
                 ref="manualPostalCode"
-                :model-value="manualAddress.postalCode"
+                :model-value="manualAddress.postal_code"
                 :rules="requiredRules"
                 bg-color="white"
-                @update:model-value="updateAddressField('postalCode', $event)"
+                @update:model-value="updateAddressField('postal_code', $event)"
               />
             </v-col>
             <v-col cols="12" md="6">
@@ -147,9 +129,6 @@
               />
             </v-col>
           </v-row>
-          <p v-if="addressError" class="text-error mt-2" role="alert">
-            {{ addressError }}
-          </p>
         </v-expansion-panel-text>
       </v-expansion-panel>
     </v-expansion-panels>
@@ -157,28 +136,21 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
-import {
-  formatManualAddress,
-  type AddressChoice,
-  type IManualAddress,
-} from './addressSelector';
+import { ref, watch } from 'vue';
+import type { IReportAddress } from '../../common/types';
+import type { AddressChoice } from './addressSelector';
 import FormFieldLabel from '../util/FormFieldLabel.vue';
 
 const props = defineProps<{
-  modelValue: string | null;
   choice: AddressChoice | null;
   sourceAddress: string;
-  overrideAddress: string | null | undefined;
-  isEditMode: boolean;
-  manualAddress: IManualAddress;
+  manualAddress: IReportAddress;
   isSubmit: boolean;
 }>();
 
 const emit = defineEmits<{
-  (event: 'update:modelValue', value: string | null): void;
   (event: 'update:choice', value: AddressChoice): void;
-  (event: 'update:manualAddress', value: IManualAddress): void;
+  (event: 'update:manualAddress', value: IReportAddress): void;
 }>();
 
 const openPanel = ref<AddressChoice | null>(null);
@@ -194,37 +166,17 @@ watch(
   { immediate: true },
 );
 
-const addressError = computed(() => {
-  if (!props.isSubmit || props.choice !== 'custom') return '';
-  if (props.modelValue && props.modelValue.length > 1000) {
-    return 'The combined address must be 1,000 characters or fewer.';
-  }
-  return '';
-});
-
 function changeChoice(choice: AddressChoice | null) {
   if (!choice) return;
-  if (choice === 'existing' && !props.isEditMode) return;
   emit('update:choice', choice);
-
-  if (choice === 'business') {
-    emit('update:modelValue', null);
-  } else if (choice === 'existing') {
-    emit('update:modelValue', props.overrideAddress ?? '');
-  } else {
-    emit('update:modelValue', formatManualAddress(props.manualAddress));
-  }
 }
 
-function updateAddressField(field: keyof IManualAddress, value: string | null) {
+function updateAddressField(field: keyof IReportAddress, value: string | null) {
   const manualAddress = {
     ...props.manualAddress,
     [field]: value ?? '',
   };
   emit('update:manualAddress', manualAddress);
-  if (props.choice === 'custom') {
-    emit('update:modelValue', formatManualAddress(manualAddress));
-  }
 }
 </script>
 

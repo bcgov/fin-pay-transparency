@@ -79,11 +79,8 @@
           <AddressSelector
             ref="addressSelector"
             v-model:choice="addressChoice"
-            v-model="selectedAddress"
             v-model:manual-address="manualAddress"
             :source-address="companyAddress"
-            :override-address="overrideAddress"
-            :is-edit-mode="mode === ReportMode.Edit"
             :is-submit="isSubmit"
           />
         </v-col>
@@ -668,8 +665,6 @@ export default {
     requiredRules: [(v: string) => !!v || 'Complete this field.'],
     companyName: '',
     companyAddress: '',
-    overrideAddress: '',
-    selectedAddress: '',
     //fields
     naicsCode: null as any,
     employeeCountRange: null as any,
@@ -704,7 +699,6 @@ export default {
       'reportInfo',
       'reportData',
       'mode',
-      'publishedAddressOverride',
     ]),
     ...mapWritableState(useReportStepperStore, [
       'addressChoice',
@@ -752,17 +746,13 @@ export default {
       if (this.addressChoice !== 'custom') return true;
 
       const requiredAddressFields = [
-        this.manualAddress.street,
+        this.manualAddress.address_line1,
         this.manualAddress.city,
         this.manualAddress.province,
-        this.manualAddress.postalCode,
+        this.manualAddress.postal_code,
         this.manualAddress.country,
       ];
-      return (
-        requiredAddressFields.every((value) => !!value?.trim()) &&
-        !!this.selectedAddress &&
-        this.selectedAddress.length <= 1000
-      );
+      return requiredAddressFields.every((value) => !!value?.trim());
     },
   },
   watch: {
@@ -841,10 +831,6 @@ export default {
       this.setStartDate(LocalDate.parse(this.reportData.report_start_date));
       this.dataConstraints = this.reportData.data_constraints;
       this.reportStatus = this.reportData.report_status;
-
-      this.overrideAddress =
-        this.publishedAddressOverride ??
-        this.reportData.company_address_override;
 
       this.confirmReportingYear = true;
     },
@@ -949,7 +935,8 @@ export default {
           submission = {
             companyName: this.companyName,
             companyAddress: this.companyAddress,
-            companyAddressOverride: this.selectedAddress,
+            companyAddressOverride:
+              this.addressChoice === 'custom' ? { ...this.manualAddress } : null,
             naicsCode: this.naicsCode,
             employeeCountRangeId: this.employeeCountRange,
             startDate: this.startDate.format(dateFormatter),
@@ -974,7 +961,7 @@ export default {
       try {
         if (submission) {
           const draftReport = await ApiService.postSubmission(submission);
-          await this.setReportInfo(draftReport, false);
+          await this.setReportInfo(draftReport);
           this.onSubmitComplete(null);
         } else {
           throw new Error(DEFAULT_SUBMISSION_ERROR_MESSAGE);

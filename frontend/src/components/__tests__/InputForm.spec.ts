@@ -320,10 +320,10 @@ describe('InputForm', () => {
       await reportStepperStore.$patch({
         addressChoice: 'custom',
         manualAddress: {
-          street: '',
+          address_line1: '',
           city: 'Victoria',
           province: 'BC',
-          postalCode: 'V8V 1X4',
+          postal_code: 'V8V 1X4',
           country: 'Canada',
         },
       });
@@ -347,10 +347,10 @@ describe('InputForm', () => {
       await reportStepperStore.$patch({
         addressChoice: 'custom',
         manualAddress: {
-          street: '',
+          address_line1: '',
           city: '',
           province: '',
-          postalCode: '',
+          postal_code: '',
           country: '',
         },
       });
@@ -377,7 +377,13 @@ describe('InputForm', () => {
 
       expect(mockPostSubmission).toHaveBeenCalledTimes(1);
       expect(mockPostSubmission.mock.calls[0]?.[0]).toMatchObject({
-        companyAddressOverride: '123 Main St, Victoria, BC, Canada, V8V 1X4',
+        companyAddressOverride: {
+          address_line1: '123 Main St',
+          city: 'Victoria',
+          province: 'BC',
+          country: 'Canada',
+          postal_code: 'V8V 1X4',
+        },
       });
     });
 

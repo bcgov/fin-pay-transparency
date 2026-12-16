@@ -55,7 +55,6 @@ export type Report_historyMinAggregateOutputType = {
   revision: runtime.Decimal | null
   is_unlocked: boolean | null
   reporting_year: runtime.Decimal | null
-  company_address_override: string | null
   report_unlock_date: Date | null
   admin_user_id: string | null
   admin_modified_date: Date | null
@@ -82,7 +81,6 @@ export type Report_historyMaxAggregateOutputType = {
   revision: runtime.Decimal | null
   is_unlocked: boolean | null
   reporting_year: runtime.Decimal | null
-  company_address_override: string | null
   report_unlock_date: Date | null
   admin_user_id: string | null
   admin_modified_date: Date | null
@@ -148,7 +146,6 @@ export type Report_historyMinAggregateInputType = {
   revision?: true
   is_unlocked?: true
   reporting_year?: true
-  company_address_override?: true
   report_unlock_date?: true
   admin_user_id?: true
   admin_modified_date?: true
@@ -175,7 +172,6 @@ export type Report_historyMaxAggregateInputType = {
   revision?: true
   is_unlocked?: true
   reporting_year?: true
-  company_address_override?: true
   report_unlock_date?: true
   admin_user_id?: true
   admin_modified_date?: true
@@ -316,7 +312,7 @@ export type Report_historyGroupByOutputType = {
   revision: runtime.Decimal
   is_unlocked: boolean
   reporting_year: runtime.Decimal
-  company_address_override: string | null
+  company_address_override: runtime.JsonValue | null
   report_unlock_date: Date | null
   admin_user_id: string | null
   admin_modified_date: Date | null
@@ -366,7 +362,7 @@ export type report_historyWhereInput = {
   revision?: Prisma.DecimalFilter<"report_history"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFilter<"report_history"> | boolean
   reporting_year?: Prisma.DecimalFilter<"report_history"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.StringNullableFilter<"report_history"> | string | null
+  company_address_override?: Prisma.JsonNullableFilter<"report_history">
   report_unlock_date?: Prisma.DateTimeNullableFilter<"report_history"> | Date | string | null
   admin_user_id?: Prisma.UuidNullableFilter<"report_history"> | string | null
   admin_modified_date?: Prisma.DateTimeNullableFilter<"report_history"> | Date | string | null
@@ -437,7 +433,7 @@ export type report_historyWhereUniqueInput = Prisma.AtLeast<{
   revision?: Prisma.DecimalFilter<"report_history"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFilter<"report_history"> | boolean
   reporting_year?: Prisma.DecimalFilter<"report_history"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.StringNullableFilter<"report_history"> | string | null
+  company_address_override?: Prisma.JsonNullableFilter<"report_history">
   report_unlock_date?: Prisma.DateTimeNullableFilter<"report_history"> | Date | string | null
   admin_user_id?: Prisma.UuidNullableFilter<"report_history"> | string | null
   admin_modified_date?: Prisma.DateTimeNullableFilter<"report_history"> | Date | string | null
@@ -506,7 +502,7 @@ export type report_historyScalarWhereWithAggregatesInput = {
   revision?: Prisma.DecimalWithAggregatesFilter<"report_history"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolWithAggregatesFilter<"report_history"> | boolean
   reporting_year?: Prisma.DecimalWithAggregatesFilter<"report_history"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.StringNullableWithAggregatesFilter<"report_history"> | string | null
+  company_address_override?: Prisma.JsonNullableWithAggregatesFilter<"report_history">
   report_unlock_date?: Prisma.DateTimeNullableWithAggregatesFilter<"report_history"> | Date | string | null
   admin_user_id?: Prisma.UuidNullableWithAggregatesFilter<"report_history"> | string | null
   admin_modified_date?: Prisma.DateTimeNullableWithAggregatesFilter<"report_history"> | Date | string | null
@@ -528,7 +524,7 @@ export type report_historyCreateInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -561,7 +557,7 @@ export type report_historyUncheckedCreateInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -584,7 +580,7 @@ export type report_historyUpdateInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -617,7 +613,7 @@ export type report_historyUncheckedUpdateInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -645,7 +641,7 @@ export type report_historyCreateManyInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -667,7 +663,7 @@ export type report_historyUpdateManyMutationInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -693,7 +689,7 @@ export type report_historyUncheckedUpdateManyInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -762,7 +758,6 @@ export type report_historyMaxOrderByAggregateInput = {
   revision?: Prisma.SortOrder
   is_unlocked?: Prisma.SortOrder
   reporting_year?: Prisma.SortOrder
-  company_address_override?: Prisma.SortOrder
   report_unlock_date?: Prisma.SortOrder
   admin_user_id?: Prisma.SortOrder
   admin_modified_date?: Prisma.SortOrder
@@ -789,7 +784,6 @@ export type report_historyMinOrderByAggregateInput = {
   revision?: Prisma.SortOrder
   is_unlocked?: Prisma.SortOrder
   reporting_year?: Prisma.SortOrder
-  company_address_override?: Prisma.SortOrder
   report_unlock_date?: Prisma.SortOrder
   admin_user_id?: Prisma.SortOrder
   admin_modified_date?: Prisma.SortOrder
@@ -1087,7 +1081,7 @@ export type report_historyCreateWithoutEmployee_count_rangeInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1118,7 +1112,7 @@ export type report_historyUncheckedCreateWithoutEmployee_count_rangeInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1175,7 +1169,7 @@ export type report_historyScalarWhereInput = {
   revision?: Prisma.DecimalFilter<"report_history"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFilter<"report_history"> | boolean
   reporting_year?: Prisma.DecimalFilter<"report_history"> | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.StringNullableFilter<"report_history"> | string | null
+  company_address_override?: Prisma.JsonNullableFilter<"report_history">
   report_unlock_date?: Prisma.DateTimeNullableFilter<"report_history"> | Date | string | null
   admin_user_id?: Prisma.UuidNullableFilter<"report_history"> | string | null
   admin_modified_date?: Prisma.DateTimeNullableFilter<"report_history"> | Date | string | null
@@ -1197,7 +1191,7 @@ export type report_historyCreateWithoutNaics_code_report_history_naics_codeTonai
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1228,7 +1222,7 @@ export type report_historyUncheckedCreateWithoutNaics_code_report_history_naics_
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1277,7 +1271,7 @@ export type report_historyCreateWithoutPay_transparency_companyInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1308,7 +1302,7 @@ export type report_historyUncheckedCreateWithoutPay_transparency_companyInput = 
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1357,7 +1351,7 @@ export type report_historyCreateWithoutPay_transparency_reportInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1388,7 +1382,7 @@ export type report_historyUncheckedCreateWithoutPay_transparency_reportInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1437,7 +1431,7 @@ export type report_historyCreateWithoutPay_transparency_userInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1468,7 +1462,7 @@ export type report_historyUncheckedCreateWithoutPay_transparency_userInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1517,7 +1511,7 @@ export type report_historyCreateWithoutCalculated_data_historyInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1549,7 +1543,7 @@ export type report_historyUncheckedCreateWithoutCalculated_data_historyInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1587,7 +1581,7 @@ export type report_historyUpdateWithoutCalculated_data_historyInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1619,7 +1613,7 @@ export type report_historyUncheckedUpdateWithoutCalculated_data_historyInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1641,7 +1635,7 @@ export type report_historyCreateWithoutAdmin_userInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1673,7 +1667,7 @@ export type report_historyUncheckedCreateWithoutAdmin_userInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -1725,7 +1719,7 @@ export type report_historyCreateManyEmployee_count_rangeInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1747,7 +1741,7 @@ export type report_historyUpdateWithoutEmployee_count_rangeInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1778,7 +1772,7 @@ export type report_historyUncheckedUpdateWithoutEmployee_count_rangeInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1805,7 +1799,7 @@ export type report_historyUncheckedUpdateManyWithoutEmployee_count_rangeInput = 
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1831,7 +1825,7 @@ export type report_historyCreateManyNaics_code_report_history_naics_codeTonaics_
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1853,7 +1847,7 @@ export type report_historyUpdateWithoutNaics_code_report_history_naics_codeTonai
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1884,7 +1878,7 @@ export type report_historyUncheckedUpdateWithoutNaics_code_report_history_naics_
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1911,7 +1905,7 @@ export type report_historyUncheckedUpdateManyWithoutNaics_code_report_history_na
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1937,7 +1931,7 @@ export type report_historyCreateManyPay_transparency_companyInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -1959,7 +1953,7 @@ export type report_historyUpdateWithoutPay_transparency_companyInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1990,7 +1984,7 @@ export type report_historyUncheckedUpdateWithoutPay_transparency_companyInput = 
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2017,7 +2011,7 @@ export type report_historyUncheckedUpdateManyWithoutPay_transparency_companyInpu
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2043,7 +2037,7 @@ export type report_historyCreateManyPay_transparency_reportInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -2065,7 +2059,7 @@ export type report_historyUpdateWithoutPay_transparency_reportInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2096,7 +2090,7 @@ export type report_historyUncheckedUpdateWithoutPay_transparency_reportInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2123,7 +2117,7 @@ export type report_historyUncheckedUpdateManyWithoutPay_transparency_reportInput
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2149,7 +2143,7 @@ export type report_historyCreateManyPay_transparency_userInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_user_id?: string | null
   admin_modified_date?: Date | string | null
@@ -2171,7 +2165,7 @@ export type report_historyUpdateWithoutPay_transparency_userInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2202,7 +2196,7 @@ export type report_historyUncheckedUpdateWithoutPay_transparency_userInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2229,7 +2223,7 @@ export type report_historyUncheckedUpdateManyWithoutPay_transparency_userInput =
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_user_id?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2256,7 +2250,7 @@ export type report_historyCreateManyAdmin_userInput = {
   revision: runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: boolean
   reporting_year: runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Date | string | null
   admin_modified_date?: Date | string | null
   admin_last_access_date?: Date | string | null
@@ -2277,7 +2271,7 @@ export type report_historyUpdateWithoutAdmin_userInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2309,7 +2303,7 @@ export type report_historyUncheckedUpdateWithoutAdmin_userInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2336,7 +2330,7 @@ export type report_historyUncheckedUpdateManyWithoutAdmin_userInput = {
   revision?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   is_unlocked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   reporting_year?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  company_address_override?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  company_address_override?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   report_unlock_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_modified_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   admin_last_access_date?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2560,7 +2554,7 @@ export type $report_historyPayload<ExtArgs extends runtime.Types.Extensions.Inte
     revision: runtime.Decimal
     is_unlocked: boolean
     reporting_year: runtime.Decimal
-    company_address_override: string | null
+    company_address_override: runtime.JsonValue | null
     report_unlock_date: Date | null
     admin_user_id: string | null
     admin_modified_date: Date | null
@@ -3014,7 +3008,7 @@ export interface report_historyFieldRefs {
   readonly revision: Prisma.FieldRef<"report_history", 'Decimal'>
   readonly is_unlocked: Prisma.FieldRef<"report_history", 'Boolean'>
   readonly reporting_year: Prisma.FieldRef<"report_history", 'Decimal'>
-  readonly company_address_override: Prisma.FieldRef<"report_history", 'String'>
+  readonly company_address_override: Prisma.FieldRef<"report_history", 'Json'>
   readonly report_unlock_date: Prisma.FieldRef<"report_history", 'DateTime'>
   readonly admin_user_id: Prisma.FieldRef<"report_history", 'String'>
   readonly admin_modified_date: Prisma.FieldRef<"report_history", 'DateTime'>

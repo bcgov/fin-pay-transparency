@@ -7,7 +7,7 @@ import {
 } from '../types/announcements';
 import { ApiRoutes } from '../utils/constant';
 import { authStore } from '../store/modules/auth';
-import { IConfigValue, IReport } from './types';
+import { IConfigValue, IReport, IReportAddress } from './types';
 
 enum REPORT_FORMATS {
   HTML = 'html',
@@ -19,7 +19,7 @@ export interface ISubmission {
   id?: string;
   companyName: string;
   companyAddress: string;
-  companyAddressOverride: string | null;
+  companyAddressOverride: IReportAddress | null;
   naicsCode: string;
   employeeCountRangeId: string;
   startDate: string;
@@ -43,7 +43,7 @@ export interface IReport {
   employee_count_range_id: string;
   user_comment: string | null;
   data_constraints: string | null;
-  company_address_override: string | null;
+  company_address_override: IReportAddress | null;
 }
 
 // Buffer concurrent requests while refresh token is being acquired
