@@ -17,7 +17,6 @@
     "ghcr.io/devcontainers/features/docker-in-docker:4": {},
     "ghcr.io/devcontainers/features/powershell:2": {}
   },
-
   // Use 'forwardPorts' to make a list of ports inside the container available locally.
   "forwardPorts": [8081, 8084, 3002, 5432, 3000, 3001, 3011, 3310 ],
   "portsAttributes": {
@@ -32,6 +31,11 @@
   },
 
   "customizations": {
+    "codespaces": {
+      "openFiles": [
+        ".vscode/fin-pay-transparency.code-workspace"
+      ]
+    },
     "vscode": {
       "extensions": [
         "dbaeumer.vscode-eslint",
@@ -45,21 +49,22 @@
   },
 
   // This will create new volumes just for node_modules which solves a couple issues.
-  // 1. npm install is way too slow for the number of projects in this mono-repo; mounts speeds up disk access.
+  // 1. npm install is way too slow for the number of projects in this mono-repo when source code is in windows; mounts speeds up disk access.
   // 2. npm installs either windows binaries or linux binaries, but not both. so npm must be run seperatley on linux.
   // 3. vuetify-theme is symlinked to node_modules, which causes issues switching from linux/windows.
   "mounts": [
-    "source=${localWorkspaceFolderBasename}-frontend-node_modules,target=${containerWorkspaceFolder}/frontend/node_modules,type=volume",
-    "source=${localWorkspaceFolderBasename}-admin-frontend-node_modules,target=${containerWorkspaceFolder}/admin-frontend/node_modules,type=volume",
-    "source=${localWorkspaceFolderBasename}-backend-node_modules,target=${containerWorkspaceFolder}/backend/node_modules,type=volume",
-    "source=${localWorkspaceFolderBasename}-backend-external-node_modules,target=${containerWorkspaceFolder}/backend-external/node_modules,type=volume",
-    "source=${localWorkspaceFolderBasename}-doc-gen-service-node_modules,target=${containerWorkspaceFolder}/doc-gen-service/node_modules,type=volume",
-    "source=${localWorkspaceFolderBasename}-clamav-service-node_modules,target=${containerWorkspaceFolder}/clamav-service/node_modules,type=volume",
-    "source=${localWorkspaceFolderBasename}-vuetify-theme-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/node_modules,type=volume",
-    "source=${localWorkspaceFolderBasename}-react-components-demo-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/demos/bcgov-react-components-demo/node_modules,type=volume",
-    "source=${localWorkspaceFolderBasename}-vuetify-style-demo-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/demos/bcgov-vuetify-style-demo/node_modules,type=volume"
+    "source=${devcontainerId}-frontend-node_modules,target=${containerWorkspaceFolder}/frontend/node_modules,type=volume",
+    "source=${devcontainerId}-admin-frontend-node_modules,target=${containerWorkspaceFolder}/admin-frontend/node_modules,type=volume",
+    "source=${devcontainerId}-backend-node_modules,target=${containerWorkspaceFolder}/backend/node_modules,type=volume",
+    "source=${devcontainerId}-backend-external-node_modules,target=${containerWorkspaceFolder}/backend-external/node_modules,type=volume",
+    "source=${devcontainerId}-doc-gen-service-node_modules,target=${containerWorkspaceFolder}/doc-gen-service/node_modules,type=volume",
+    "source=${devcontainerId}-clamav-service-node_modules,target=${containerWorkspaceFolder}/clamav-service/node_modules,type=volume",
+    "source=${devcontainerId}-vuetify-theme-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/node_modules,type=volume",
+    "source=${devcontainerId}-react-components-demo-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/demos/bcgov-react-components-demo/node_modules,type=volume",
+    "source=${devcontainerId}-vuetify-style-demo-node_modules,target=${containerWorkspaceFolder}/packages/@bcgov_vuetify-theme/demos/bcgov-vuetify-style-demo/node_modules,type=volume"
   ],
   "remoteUser": "node",
+  "waitFor": "postCreateCommand", //ensures that npm vitest is installed before launching vscode so that the vitest extension doesn't show an error.
   "postCreateCommand": {
     "Finish setting up package mounts": "sudo chown node:node packages/@bcgov_vuetify-theme/node_modules packages/@bcgov_vuetify-theme/demos/bcgov-react-components-demo/node_modules packages/@bcgov_vuetify-theme/demos/bcgov-vuetify-style-demo/node_modules",
     "Install dependencies for common projects": "printf '%s\\n' admin-frontend backend backend-external doc-gen-service clamav-service | xargs -P 5 -I {} sh -c 'sudo chown node:node \"$1/node_modules\" && npm ci --prefix \"$1\"' sh {}",
