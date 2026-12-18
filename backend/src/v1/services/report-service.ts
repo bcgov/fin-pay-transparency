@@ -6,7 +6,10 @@ import {
   convert,
   nativeJs,
 } from '@js-joda/core';
-import type { pay_transparency_report } from '../prisma/generated/client.js';
+import type {
+  pay_transparency_company,
+  pay_transparency_report,
+} from '../prisma/generated/client.js';
 import { config } from '../../config/config.js';
 import {
   DISPLAY_REPORT_DATE_FORMAT,
@@ -448,37 +451,31 @@ const reportServicePrivate = {
 
   /**
    *
-   * @param report Combines several address-related properties from
-   * the pay_transparency_company object (such as address_line1, address_line2,
-   * city, and province) into a full civic address string.  If all address-related
-   * properties are missing, returns an empty string.
+   * @param address Combines street, city, province, country, and postal code
+   * values into a full civic address string. If all address fields are missing,
+   * returns an empty string.
    * @returns a formatted civic address string
    */
-  formatCompanyAddress(pay_transparency_company: any): string {
-    if (!pay_transparency_company) {
-      return '';
-    }
-    const streetAddressLines: string[] = [];
-    if (pay_transparency_company?.address_line1) {
-      streetAddressLines.push(pay_transparency_company?.address_line1.trim());
-    }
-    if (pay_transparency_company?.address_line2) {
-      streetAddressLines.push(pay_transparency_company?.address_line2.trim());
-    }
-    const streetAddress = streetAddressLines.join(' ').trim();
+  formatCompanyAddress(address: pay_transparency_company): string {
+    if (!address) return '';
+    const formatPart = (value: unknown) =>
+      typeof value === 'string' ? value.trim() : '';
+    const addressLine = [
+      formatPart(address.address_line1),
+      formatPart(address.address_line2),
+    ]
+      .filter(Boolean)
+      .join(' ');
 
-    const fullAddressParts: string[] = [];
-    if (streetAddress) {
-      fullAddressParts.push(streetAddress);
-    }
-    if (pay_transparency_company?.city) {
-      fullAddressParts.push(pay_transparency_company?.city.trim());
-    }
-    if (pay_transparency_company?.province) {
-      fullAddressParts.push(pay_transparency_company?.province.trim());
-    }
-
-    return fullAddressParts.join(', ').trim();
+    return [
+      addressLine,
+      formatPart(address.city),
+      formatPart(address.province),
+      formatPart(address.country),
+      formatPart(address.postal_code),
+    ]
+      .filter(Boolean)
+      .join(', ');
   },
 };
 
@@ -1065,7 +1062,7 @@ const reportService = {
     const reportData = {
       companyName: report.pay_transparency_company.company_name,
       companyAddress: reportServicePrivate.formatCompanyAddress(
-        report?.pay_transparency_company,
+        report?.company_address_override ?? report?.pay_transparency_company,
       ),
       reportingYear: report.reporting_year,
       reportStartDate: LocalDate.from(
@@ -1334,6 +1331,8 @@ const reportService = {
             report_end_date: full_report_to_publish.report_end_date,
             user_comment: full_report_to_publish.user_comment,
             data_constraints: full_report_to_publish.data_constraints,
+            company_address_override:
+              full_report_to_publish.company_address_override,
             revision:
               Number.parseInt(existing_published_report.revision as any) + 1,
             pay_transparency_user: {
@@ -1443,6 +1442,7 @@ const reportService = {
         report_status: true,
         revision: true,
         data_constraints: true,
+        company_address_override: true,
         is_unlocked: true,
         create_date: true,
         company_id: true,

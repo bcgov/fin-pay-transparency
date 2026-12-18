@@ -117,6 +117,16 @@ describe('saveSubmissionAsReport', () => {
   describe("when the report isn't yet in the database", () => {
     it('saves a new draft report', async () => {
       const existingReport = null;
+      const submissionWithAddressOverride = {
+        ...mockValidSubmission,
+        companyAddressOverride: {
+          address_line1: 'Overridden address',
+          city: 'Victoria',
+          province: 'BC',
+          postal_code: 'V8V 1X4',
+          country: 'Canada',
+        },
+      };
       const newReport = {
         report_id: '1',
         revision: Prisma.Decimal(1),
@@ -128,12 +138,16 @@ describe('saveSubmissionAsReport', () => {
       );
       prisma.pay_transparency_report.create.mockResolvedValueOnce(newReport);
       await fileUploadService.saveSubmissionAsReport(
-        mockValidSubmission,
+        submissionWithAddressOverride,
         mockUserInfo,
         prisma,
       );
       expect(prisma.pay_transparency_report.findFirst).toHaveBeenCalledTimes(1);
-      expect(prisma.pay_transparency_report.create).toHaveBeenCalled();
+      expect(prisma.pay_transparency_report.create).toHaveBeenCalledWith({
+        data: expect.objectContaining({
+          company_address_override: submissionWithAddressOverride.companyAddressOverride,
+        }),
+      });
     });
   });
 

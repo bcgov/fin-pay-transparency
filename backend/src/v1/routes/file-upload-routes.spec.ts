@@ -15,6 +15,13 @@ const validSubmissionBody = {
   startDate: '2024-01-01',
   endDate: '2024-12-31',
   reportingYear: 2024,
+  companyAddressOverride: {
+    address_line1: '123 Main St',
+    city: 'Victoria',
+    province: 'BC',
+    postal_code: 'V8V 1X4',
+    country: 'Canada',
+  },
   dataConstraints: '<p>Data constraints here</p>',
   comments: null,
   rows: [],
@@ -63,6 +70,48 @@ describe('file-upload', () => {
         mockHandleSubmission.mockResolvedValue(new SubmissionError('test'));
         await request(app).post('/').expect(400);
         expect(mockStoreError).toHaveBeenCalled();
+      });
+    });
+    describe('when the address override does not contain all address fields', () => {
+      it('should return 400', async () => {
+        await request(app)
+          .post('/')
+          .send({
+            ...validSubmissionBody,
+            companyAddressOverride: { address_line1: '123 Main St' },
+          })
+          .expect(400);
+      });
+    });
+    describe('when the address override fields exceed 1000 characters total', () => {
+      it('should return 400', async () => {
+        await request(app)
+          .post('/')
+          .send({
+            ...validSubmissionBody,
+            companyAddressOverride: {
+              ...validSubmissionBody.companyAddressOverride,
+              address_line1: 'a'.repeat(1001),
+            },
+          })
+          .expect(400);
+      });
+    });
+    describe('when the address override fields total exactly 1000 characters', () => {
+      it('should return 200', async () => {
+        await request(app)
+          .post('/')
+          .send({
+            ...validSubmissionBody,
+            companyAddressOverride: {
+              address_line1: 'a'.repeat(1000),
+              city: '',
+              province: '',
+              postal_code: '',
+              country: '',
+            },
+          })
+          .expect(200);
       });
     });
     [

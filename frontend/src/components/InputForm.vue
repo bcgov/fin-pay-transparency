@@ -8,7 +8,7 @@
             closable
             text="You are now in edit mode. Please note that the reporting year is not editable in this mode."
             color="info"
-            variant="outlined"
+            variant="flat"
           >
           </v-alert>
         </v-col>
@@ -30,656 +30,527 @@
           <ReportStepper />
         </v-col>
       </v-row>
-      <div>
-        <v-row>
-          <v-col cols="12">
-            <v-banner
-              border
-              class="text-bcds-text-secondary justify-center"
-              style="border-color: var(--bcds-typography-color-secondary)"
-            >
-              Disclaimer: This tool relies on the employer supplying accurate
-              and complete payroll data in order to calculate pay gaps.
-            </v-banner>
-          </v-col>
-        </v-row>
-        <v-row class="mt-6" density="compact">
-          <v-col class="text-body-large font-weight-bold"> Employer </v-col>
-        </v-row>
-        <v-row density="compact">
-          <v-col
-            id="companyName"
-            class="font-weight-bold text-headline-small d-flex align-center"
-          >
-            <v-icon
-              icon="fa:fas fa-user"
-              size="small"
-              color="primary"
-              class="mr-3"
-            />
-            {{ companyName }}
-          </v-col>
-        </v-row>
-        <v-row density="compact">
-          <v-col
-            id="companyAddress"
-            class="text-headline-small d-flex align-center"
-          >
-            <v-icon
-              icon="fa:fas fa-location-dot"
-              color="primary"
-              size="small"
-              class="mr-3"
-            />
-            {{ companyAddress }}
-          </v-col>
-        </v-row>
-        <v-row class="my-7">
-          <v-col>
-            <v-divider />
-          </v-col>
-        </v-row>
-        <v-row no-gutters>
-          <v-col class="text-title-small">
-            Fields marked
-            <span class="text-error font-weight-bold text-title-large">*</span>
-            are required.
-          </v-col>
-        </v-row>
-        <!-- NAICS Code -->
-        <v-row>
-          <v-col>
-            <div class="text-body-large font-weight-bold">
-              <label
-                for="naicsCode"
-                color="error"
-                :class="{ 'text-error': isSubmit && !naicsCode }"
-              >
-                NAICS Code
-              </label>
-              <span class="text-error font-weight-bold text-title-large"
-                >*</span
-              >
-              <v-tooltip
-                id="naics-tooltip"
-                text="The North American Industry Classification System (NAICS) code represents a sector; select the one that best represents your employer. If your employer is composed of multiple sectors, select the code that covers the majority of employees."
-                :width="$vuetify.display.xs ? $vuetify.display.width : '50%'"
-              >
-                <template #activator="{ props }">
-                  <v-icon-btn
-                    v-bind="props"
-                    variant="text"
-                    icon="fa:fas fa-circle-info"
-                    size="small"
-                    color="primary"
-                    aria-label="More Information"
-                  />
-                </template>
-              </v-tooltip>
-            </div>
-          </v-col>
-        </v-row>
-        <v-row density="compact">
-          <v-col>
-            <v-autocomplete
-              id="naicsCode"
-              ref="naicsCode"
-              v-model="naicsCode"
-              :rules="requiredRules"
-              :items="naicsCodes"
-              :item-title="(n: any) => `${n.naics_code} - ${n.naics_label}`"
-              single-line
-              item-value="naics_code"
-              label="Select"
-              required
-            >
-            </v-autocomplete>
-          </v-col>
-        </v-row>
-        <!-- Employee Count Range -->
-        <v-row>
-          <v-col>
-            <div class="text-body-large font-weight-bold">
-              <span
-                id="employeeCountRange-label"
-                :class="{ 'text-error': isSubmit && !employeeCountRange }"
-              >
-                Employee Count Range
-              </span>
-              <span class="text-error font-weight-bold text-title-large"
-                >*</span
-              >
-              <v-tooltip
-                id="employee-count-tooltip"
-                text="Select the range closest to the number of employees employed as of January 1st of the year for which your report is being prepared."
-                :width="$vuetify.display.xs ? $vuetify.display.width : '50%'"
-              >
-                <template #activator="{ props }">
-                  <v-icon-btn
-                    v-bind="props"
-                    variant="text"
-                    icon="fa:fas fa-circle-info"
-                    size="small"
-                    color="primary"
-                    aria-label="More Information"
-                  />
-                </template>
-              </v-tooltip>
-            </div>
-          </v-col>
-        </v-row>
-        <v-row density="compact">
-          <v-col>
-            <v-radio-group
-              id="employeeCountRange"
-              ref="employeeCountRange"
-              v-model="employeeCountRange"
-              :rules="requiredRules"
-              inline
-              required
-            >
-              <v-radio
-                v-for="range in employeeCountRanges"
-                :key="range.employee_count_range_id"
-                :label="range.employee_count_range"
-                :value="range.employee_count_range_id"
-              ></v-radio>
-            </v-radio-group>
-          </v-col>
-        </v-row>
-
-        <v-row class="align-end">
-          <!-- Reporting Year -->
-          <v-col cols="12" sm="4" md="3">
-            <v-row>
-              <v-col>
-                <div class="text-body-large font-weight-bold text-no-wrap">
-                  <label
-                    for="reportYear"
-                    :class="{ 'text-disabled': mode == ReportMode.Edit }"
-                  >
-                    Reporting Year:
-                  </label>
-                  <span class="text-error font-weight-bold text-title-large"
-                    >**</span
-                  >
-                  <v-tooltip
-                    id="reporting-year-tooltip"
-                    text="Reporting employers are required to submit pay transparency reports by November 1st of each year. Select the year you are submitting a report for."
-                    :width="
-                      $vuetify.display.xs ? $vuetify.display.width : '50%'
-                    "
-                  >
-                    <template #activator="{ props }">
-                      <v-icon-btn
-                        v-bind="props"
-                        variant="text"
-                        icon="fa:fas fa-circle-info"
-                        size="small"
-                        color="primary"
-                        aria-label="More Information"
-                      />
-                    </template>
-                  </v-tooltip>
-                </div>
-              </v-col>
-            </v-row>
-            <v-row gap="4" class="align-end">
-              <v-col>
-                <span class="text-bcds-text-secondary">&nbsp;</span>
-                <v-select
-                  id="reportYear"
-                  v-model="reportYear"
-                  label="Year"
-                  variant="filled"
-                  :items="reportingYearOptions"
-                  :rules="requiredRules"
-                  :disabled="mode == ReportMode.Edit"
-                />
-              </v-col>
-            </v-row>
-          </v-col>
-          <v-col cols="12" md="9">
-            <!-- Time Period -->
-            <v-row gap="4">
-              <v-col class="">
-                <div class="text-body-large font-weight-bold">
-                  <span
-                    :class="{
-                      'text-error':
-                        isSubmit &&
-                        (!startMonth ||
-                          !startYear ||
-                          !endMonth ||
-                          !endYear ||
-                          !reportYear),
-                    }"
-                  >
-                    Time Period
-                  </span>
-                  <span class="text-error font-weight-bold text-title-large"
-                    >*</span
-                  >
-                  <v-tooltip
-                    id="time-period-tooltip"
-                    text="The 12-month reporting period can be either the preceding calendar year, or the most recently completed financial year."
-                    :width="
-                      $vuetify.display.xs ? $vuetify.display.width : '50%'
-                    "
-                  >
-                    <template #activator="{ props }">
-                      <v-icon-btn
-                        v-bind="props"
-                        variant="text"
-                        icon="fa:fas fa-circle-info"
-                        size="small"
-                        color="primary"
-                        aria-label="More Information"
-                      />
-                    </template>
-                  </v-tooltip>
-                </div>
-              </v-col>
-            </v-row>
-            <v-row gap="4">
-              <v-col sm="6" cols="12" class="">
-                <v-row gap="4" class="align-end">
-                  <!-- startMonth -->
-                  <v-col>
-                    <span class="text-bcds-text-secondary">From</span>
-                    <v-select
-                      id="startMonth"
-                      v-model="startMonth"
-                      label="Month"
-                      variant="filled"
-                      :items="startMonthList"
-                      :rules="requiredRules"
-                    />
-                  </v-col>
-                  <!-- startYear -->
-                  <v-col>
-                    <v-select
-                      id="startYear"
-                      v-model="startYear"
-                      label="Year"
-                      variant="filled"
-                      :items="startYearList"
-                      :rules="requiredRules"
-                    />
-                  </v-col>
-                </v-row>
-              </v-col>
-              <!-- endMonth, endYear -->
-              <v-col sm="6" cols="12" class="">
-                <v-row gap="4" class="align-end">
-                  <v-col
-                    v-if="!$vuetify.display.xs"
-                    cols="1"
-                    class="d-flex justify-center text-display-medium text-bcds-text-secondary align-self-center"
-                  >
-                    -
-                  </v-col>
-                  <!-- endMonth -->
-                  <v-col>
-                    <span class="text-bcds-text-secondary"> To </span>
-                    <v-select
-                      id="endMonth"
-                      v-model="endMonth"
-                      label="Month"
-                      variant="filled"
-                      :items="endMonthList"
-                      :rules="requiredRules"
-                    />
-                  </v-col>
-                  <!-- endYear -->
-                  <v-col>
-                    <v-select
-                      id="endYear"
-                      v-model="endYear"
-                      label="Year"
-                      variant="filled"
-                      :items="endYearList"
-                      :rules="requiredRules"
-                    />
-                  </v-col>
-                </v-row>
-              </v-col>
-            </v-row>
-          </v-col>
-        </v-row>
-
-        <!-- Confirmation of reporting year -->
-        <v-row>
-          <v-col>
-            <v-checkbox
-              id="confirmReportingYear"
-              ref="confirmReportingYear"
-              v-model="confirmReportingYear"
-              :rules="requiredRules"
-              :disabled="mode == ReportMode.Edit"
-            >
-              <template #label>
-                <div class="d-flex">
-                  <div
-                    class="text-error font-weight-bold text-title-large mr-2 text-no-wrap"
-                  >
-                    **
-                  </div>
-                  <div class="">
-                    I understand that I must select the current calendar year -
-                    the year I submit the report - as the Reporting Year, even
-                    if my data comes from a previous calendar or fiscal year. If
-                    you have questions about which reporting year to choose,
-                    please contact
-                    <a href="mailto:paytransparency@gov.bc.ca">
-                      PayTransparency@gov.bc.ca</a
-                    >.
-                  </div>
-                </div>
-              </template>
-            </v-checkbox>
-          </v-col>
-        </v-row>
-
-        <!-- Employer Statement -->
-        <v-row>
-          <v-col>
-            <div class="text-body-large font-weight-bold">
-              <label
-                for="comments"
-                :class="{
-                  'text-error': isSubmit && !isEmployerStatementValid,
-                }"
-              >
-                Employer Statement
-              </label>
-              <v-tooltip
-                id="employer-statement-tooltip"
-                text="Please share any general information about your employer."
-              >
-                <template #activator="{ props }">
-                  <v-icon-btn
-                    v-bind="props"
-                    variant="text"
-                    icon="fa:fas fa-circle-info"
-                    size="small"
-                    color="primary"
-                    aria-label="More Information"
-                  />
-                </template>
-              </v-tooltip>
-              <span class="text-title-small text-bcds-text-secondary">
-                (Optional: you can return to this page to complete it after
-                viewing your draft report.)
-              </span>
-            </div>
-            <div class="text-title-small text-dark-gray">
-              This will appear at the top of your pay transparency report.
-            </div>
-          </v-col>
-        </v-row>
-        <v-row density="compact">
-          <v-col>
-            <RichTextArea
-              id="employerStatement"
-              v-model="comments"
-              :placeholder="`Maximum ${employerStatementMaxLength} characters`"
-              :max-length="employerStatementMaxLength"
-              :error-message="
-                isSubmit && !isEmployerStatementValid
-                  ? `Maximum ${employerStatementMaxLength} characters`
-                  : undefined
-              "
-              @plain-text-length-changed="(v) => (employerStatementLength = v)"
-            ></RichTextArea>
-          </v-col>
-        </v-row>
-        <!-- Data Constraints -->
-        <v-row>
-          <v-col>
-            <div class="text-body-large font-weight-bold">
-              <label
-                for="dataConstraints"
-                :class="{
-                  'text-error': isSubmit && !isDataConstraintsValid,
-                }"
-              >
-                Data Constraints
-              </label>
-              <v-tooltip
-                id="data-constraints-tooltip"
-                text="Please share any relevant information, such as limitations, constraints, or dependencies, that may help explain your payroll data. For example, 'Bonus pay is not offered by [employer name]'."
-                :width="$vuetify.display.xs ? $vuetify.display.width : '50%'"
-              >
-                <template #activator="{ props }">
-                  <v-icon-btn
-                    v-bind="props"
-                    variant="text"
-                    icon="fa:fas fa-circle-info"
-                    size="small"
-                    color="primary"
-                    aria-label="More Information"
-                  />
-                </template>
-              </v-tooltip>
-              <span class="text-title-small text-bcds-text-secondary">
-                (Optional: you can return to this page to complete it after
-                viewing your draft report.)
-              </span>
-            </div>
-            <div class="text-title-small text-dark-gray">
-              This will appear at the bottom of your pay transparency report.
-            </div>
-          </v-col>
-        </v-row>
-        <v-row density="compact">
-          <v-col>
-            <RichTextArea
-              id="dataConstraints"
-              v-model="dataConstraints"
-              :placeholder="`Maximum ${dataConstraintsMaxLength} characters`"
-              :max-length="dataConstraintsMaxLength"
-              :error-message="
-                isSubmit && !isDataConstraintsValid
-                  ? `Maximum ${dataConstraintsMaxLength} characters`
-                  : undefined
-              "
-              @plain-text-length-changed="(v) => (dataConstraintsLength = v)"
-            ></RichTextArea>
-          </v-col>
-        </v-row>
-        <!-- File Upload -->
-        <v-row>
-          <v-col>
-            <div class="text-body-large font-weight-bold">
-              <label
-                for="csvFile"
-                :class="{ 'text-error': isSubmit && !uploadFileValue }"
-              >
-                File Upload
-              </label>
-              <span class="text-error font-weight-bold text-title-large"
-                >*</span
-              >
-              <div class="text-title-small text-dark-gray">
-                To proceed, upload your employee data in comma-separated value
-                (CSV) format. Ensure the CSV file follows the provided
-                <a href="SampleCsv.csv" download>CSV Sample</a>
-                for accurate processing.
-              </div>
-            </div>
-          </v-col>
-        </v-row>
-
-        <!-- Body Submission Errors -->
-        <v-row v-if="submissionErrors?.bodyErrors" class="mb-3">
-          <v-col>
-            <v-alert
-              v-for="bodyError in submissionErrors.bodyErrors"
-              :key="bodyError"
-              color="error"
-              icon="fa:fas fa-triangle-exclamation"
-              class="font-weight-bold mb-3"
-              variant="outlined"
-            >
-              {{ bodyError }}
-            </v-alert>
-          </v-col>
-        </v-row>
-
-        <!-- General Submission Errors -->
-        <v-row v-if="submissionErrors?.generalErrors" class="mb-3">
-          <v-col>
-            <v-alert
-              v-for="generalError in submissionErrors.generalErrors"
-              :key="generalError"
-              color="error"
-              icon="fa:fas fa-triangle-exclamation"
-              class="font-weight-bold mb-3"
-              variant="outlined"
-            >
-              {{ generalError }}
-            </v-alert>
-          </v-col>
-        </v-row>
-
-        <!-- File Submission Errors -->
-        <v-row v-if="submissionErrors?.rowErrors" class="mb-3">
-          <v-col>
-            <v-alert class="pa-0" color="error" variant="outlined">
-              <!-- errors related to the content of specific lines in the file -->
-              <div class="d-flex font-weight-bold">
-                <v-icon
-                  icon="fa:fas fa-triangle-exclamation"
-                  class="my-3 ml-3"
-                ></v-icon>
-                <p class="ma-3">
-                  The submission contains errors which must be corrected. Please
-                  review the following lines from the uploaded file:
-                </p>
-              </div>
-              <v-divider color="error" class="border-opacity-100" />
-              <v-table density="compact">
-                <thead>
-                  <tr>
-                    <th id="line-num-header" class="text-left">Row</th>
-                    <th id="problem-desc-header" class="text-left">
-                      Problem(s)
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr
-                    v-for="rowError in submissionErrors.rowErrors"
-                    :key="rowError.rowNum"
-                    :data-testid="`error-on-line-${rowError.rowNum}`"
-                  >
-                    <td class="text-left">{{ rowError.rowNum }}</td>
-                    <td class="text-left">
-                      <span
-                        v-for="errMsg in rowError.errorMsgs"
-                        :key="errMsg"
-                        class="mr-2"
-                      >
-                        {{ errMsg }}
-                      </span>
-                    </td>
-                  </tr>
-                </tbody>
-              </v-table>
-            </v-alert>
-          </v-col>
-        </v-row>
-
-        <v-row
-          density="compact"
-          class="pa-5 d-flex align-center"
-          style="
-            border: 3px dashed var(--bcds-theme-gray-80);
-            border-radius: 10px;
-            min-height: 7em;
-          "
-          :class="{ 'file-success': !!uploadFileValue }"
+      <v-row>
+        <v-col class="text-title-small">
+          Fields marked
+          <span class="text-error font-weight-bold text-title-large">*</span>
+          are required.
+        </v-col>
+      </v-row>
+      <v-row class="mt-6" density="compact">
+        <v-col>
+          <FormFieldLabel text="Employer" />
+        </v-col>
+      </v-row>
+      <v-row density="compact">
+        <v-col
+          id="companyName"
+          class="font-weight-bold text-headline-small d-flex align-center"
         >
-          <v-col>
-            <div
-              v-if="!uploadFileValue"
-              class="d-flex justify-center align-center"
-            >
-              <p class="text-title-small text-bcds-text-secondary mr-2">
-                Supported format: CSV. Maximum file size:
-                {{ maxFileUploadSize }}.
-              </p>
-              <v-btn-secondary
-                id="uploadFileButton"
-                type="button"
-                :loading="isSelectingFile"
-                @click="selectFile"
-              >
-                Upload file
-              </v-btn-secondary>
-              <v-file-input
-                v-show="false"
-                id="csvFile"
-                ref="uploadFile"
-                v-model="uploadFileValue"
-                :accept="fileAccept"
-                :error-messages="fileInputError"
+          {{ companyName }}
+        </v-col>
+      </v-row>
+      <!-- Address -->
+      <v-row>
+        <v-col>
+          <FormFieldLabel
+            text="Report address"
+            label-id="reportAddress-label"
+            required
+            :error="isSubmit && !isCustomAddressValid"
+          />
+        </v-col>
+      </v-row>
+      <v-row density="compact">
+        <v-col>
+          Changing the report address will not update your business's official
+          address. To update your official address, go to
+          <a href="https://www.bceid.ca/" target="_blank" rel="noopener"
+            >BCeID
+            <v-icon
+              icon="fa:fas fa-arrow-up-right-from-square"
+              size=".85em"
+              style="vertical-align: baseline" /></a
+          >.
+        </v-col>
+      </v-row>
+      <v-row density="compact">
+        <v-col>
+          <AddressSelector
+            ref="addressSelector"
+            v-model:choice="addressChoice"
+            v-model:manual-address="manualAddress"
+            :source-address="companyAddress"
+            :is-submit="isSubmit"
+          />
+        </v-col>
+      </v-row>
+      <!-- NAICS Code -->
+      <v-row>
+        <v-col>
+          <FormFieldLabel
+            text="NAICS Code"
+            html-for="naicsCode"
+            required
+            :error="isSubmit && !naicsCode"
+            tooltip="The North American Industry Classification System (NAICS) code represents a sector; select the one that best represents your employer. If your employer is composed of multiple sectors, select the code that covers the majority of employees."
+            tooltip-id="naics-tooltip"
+          />
+        </v-col>
+      </v-row>
+      <v-row density="compact">
+        <v-col>
+          <v-autocomplete
+            id="naicsCode"
+            ref="naicsCode"
+            v-model="naicsCode"
+            :rules="requiredRules"
+            :items="naicsCodes"
+            :item-title="(n: any) => `${n.naics_code} - ${n.naics_label}`"
+            single-line
+            item-value="naics_code"
+            label="Select"
+            required
+          >
+          </v-autocomplete>
+        </v-col>
+      </v-row>
+      <!-- Employee Count Range -->
+      <v-row>
+        <v-col>
+          <FormFieldLabel
+            text="Employee Count Range"
+            html-for="employeeCountRange"
+            label-id="employeeCountRange-label"
+            required
+            :error="isSubmit && !employeeCountRange"
+            tooltip="Select the range closest to the number of employees employed as of January 1st of the year for which your report is being prepared."
+            tooltip-id="employee-count-tooltip"
+          />
+        </v-col>
+      </v-row>
+      <v-row density="compact">
+        <v-col>
+          <v-radio-group
+            id="employeeCountRange"
+            ref="employeeCountRange"
+            v-model="employeeCountRange"
+            :rules="requiredRules"
+            inline
+            required
+          >
+            <v-radio
+              v-for="range in employeeCountRanges"
+              :key="range.employee_count_range_id"
+              :label="range.employee_count_range"
+              :value="range.employee_count_range_id"
+            ></v-radio>
+          </v-radio-group>
+        </v-col>
+      </v-row>
+
+      <v-row class="align-end">
+        <!-- Reporting Year -->
+        <v-col cols="12" sm="4" md="3">
+          <v-row>
+            <v-col>
+              <FormFieldLabel
+                text="Reporting Year:"
+                html-for="reportYear"
+                required
+                marker="**"
+                :disabled="mode == ReportMode.Edit"
+                no-wrap
+                tooltip="Reporting employers are required to submit pay transparency reports by November 1st of each year. Select the year you are submitting a report for."
+                tooltip-id="reporting-year-tooltip"
+              />
+            </v-col>
+          </v-row>
+          <v-row gap="4" class="align-end">
+            <v-col>
+              <span class="text-bcds-text-secondary">&nbsp;</span>
+              <v-select
+                id="reportYear"
+                v-model="reportYear"
+                label="Year"
+                variant="filled"
+                :items="reportingYearOptions"
                 :rules="requiredRules"
+                :disabled="mode == ReportMode.Edit"
+              />
+            </v-col>
+          </v-row>
+        </v-col>
+        <v-col cols="12" md="9">
+          <!-- Time Period -->
+          <v-row gap="4">
+            <v-col class="">
+              <FormFieldLabel
+                text="Time Period"
+                required
+                :error="
+                  isSubmit &&
+                  (!startMonth ||
+                    !startYear ||
+                    !endMonth ||
+                    !endYear ||
+                    !reportYear)
+                "
+                tooltip="The 12-month reporting period can be either the preceding calendar year, or the most recently completed financial year."
+                tooltip-id="time-period-tooltip"
+              />
+            </v-col>
+          </v-row>
+          <v-row gap="4">
+            <v-col sm="6" cols="12" class="">
+              <v-row gap="4" class="align-end">
+                <!-- startMonth -->
+                <v-col>
+                  <span class="text-bcds-text-secondary">From</span>
+                  <v-select
+                    id="startMonth"
+                    v-model="startMonth"
+                    label="Month"
+                    variant="filled"
+                    :items="startMonthList"
+                    :rules="requiredRules"
+                  />
+                </v-col>
+                <!-- startYear -->
+                <v-col>
+                  <v-select
+                    id="startYear"
+                    v-model="startYear"
+                    label="Year"
+                    variant="filled"
+                    :items="startYearList"
+                    :rules="requiredRules"
+                  />
+                </v-col>
+              </v-row>
+            </v-col>
+            <!-- endMonth, endYear -->
+            <v-col sm="6" cols="12" class="">
+              <v-row gap="4" class="align-end">
+                <v-col
+                  v-if="!$vuetify.display.xs"
+                  cols="1"
+                  class="d-flex justify-center text-display-medium text-bcds-text-secondary align-self-center"
+                >
+                  -
+                </v-col>
+                <!-- endMonth -->
+                <v-col>
+                  <span class="text-bcds-text-secondary"> To </span>
+                  <v-select
+                    id="endMonth"
+                    v-model="endMonth"
+                    label="Month"
+                    variant="filled"
+                    :items="endMonthList"
+                    :rules="requiredRules"
+                  />
+                </v-col>
+                <!-- endYear -->
+                <v-col>
+                  <v-select
+                    id="endYear"
+                    v-model="endYear"
+                    label="Year"
+                    variant="filled"
+                    :items="endYearList"
+                    :rules="requiredRules"
+                  />
+                </v-col>
+              </v-row>
+            </v-col>
+          </v-row>
+        </v-col>
+      </v-row>
+
+      <!-- Confirmation of reporting year -->
+      <v-row>
+        <v-col>
+          <v-checkbox
+            id="confirmReportingYear"
+            ref="confirmReportingYear"
+            v-model="confirmReportingYear"
+            :rules="requiredRules"
+            :disabled="mode == ReportMode.Edit"
+          >
+            <template #label>
+              <div class="d-flex">
+                <div
+                  class="text-error font-weight-bold text-title-large mr-2 text-no-wrap"
+                >
+                  **
+                </div>
+                <div class="">
+                  I understand that I must select the current calendar year -
+                  the year I submit the report - as the Reporting Year, even if
+                  my data comes from a previous calendar or fiscal year. If you
+                  have questions about which reporting year to choose, please
+                  contact
+                  <a href="mailto:paytransparency@gov.bc.ca">
+                    PayTransparency@gov.bc.ca</a
+                  >.
+                </div>
+              </div>
+            </template>
+          </v-checkbox>
+        </v-col>
+      </v-row>
+
+      <!-- Employer Statement -->
+      <v-row>
+        <v-col>
+          <FormFieldLabel
+            text="Employer Statement"
+            html-for="employerStatement"
+            :error="isSubmit && !isEmployerStatementValid"
+            tooltip="Please share any general information about your employer."
+            tooltip-id="employer-statement-tooltip"
+            optional-text="(Optional: you can return to this page to complete it after viewing your draft report.)"
+          />
+          <div class="text-title-small text-dark-gray">
+            This will appear at the top of your pay transparency report.
+          </div>
+        </v-col>
+      </v-row>
+      <v-row density="compact">
+        <v-col>
+          <RichTextArea
+            id="employerStatement"
+            v-model="comments"
+            :placeholder="`Maximum ${employerStatementMaxLength} characters`"
+            :max-length="employerStatementMaxLength"
+            :error-message="
+              isSubmit && !isEmployerStatementValid
+                ? `Maximum ${employerStatementMaxLength} characters`
+                : undefined
+            "
+            @plain-text-length-changed="(v) => (employerStatementLength = v)"
+          ></RichTextArea>
+        </v-col>
+      </v-row>
+      <!-- Data Constraints -->
+      <v-row>
+        <v-col>
+          <FormFieldLabel
+            text="Data Constraints"
+            html-for="dataConstraints"
+            :error="isSubmit && !isDataConstraintsValid"
+            tooltip="Please share any relevant information, such as limitations, constraints, or dependencies, that may help explain your payroll data. For example, 'Bonus pay is not offered by [employer name]'."
+            tooltip-id="data-constraints-tooltip"
+            optional-text="(Optional: you can return to this page to complete it after viewing your draft report.)"
+          />
+          <div class="text-title-small text-dark-gray">
+            This will appear at the bottom of your pay transparency report.
+          </div>
+        </v-col>
+      </v-row>
+      <v-row density="compact">
+        <v-col>
+          <RichTextArea
+            id="dataConstraints"
+            v-model="dataConstraints"
+            :placeholder="`Maximum ${dataConstraintsMaxLength} characters`"
+            :max-length="dataConstraintsMaxLength"
+            :error-message="
+              isSubmit && !isDataConstraintsValid
+                ? `Maximum ${dataConstraintsMaxLength} characters`
+                : undefined
+            "
+            @plain-text-length-changed="(v) => (dataConstraintsLength = v)"
+          ></RichTextArea>
+        </v-col>
+      </v-row>
+      <!-- File Upload -->
+      <v-row>
+        <v-col>
+          <div>
+            <FormFieldLabel
+              text="File Upload"
+              html-for="csvFile"
+              required
+              :error="isSubmit && !uploadFileValue"
+            />
+            <div class="text-title-small text-dark-gray">
+              To proceed, upload your employee data in comma-separated value
+              (CSV) format. Ensure the CSV file follows the provided
+              <a href="SampleCsv.csv" download>CSV Sample</a>
+              for accurate processing.
+            </div>
+          </div>
+        </v-col>
+      </v-row>
+
+      <!-- Body Submission Errors -->
+      <v-row v-if="submissionErrors?.bodyErrors" class="mb-3">
+        <v-col>
+          <v-alert
+            v-for="bodyError in submissionErrors.bodyErrors"
+            :key="bodyError"
+            color="error"
+            icon="fa:fas fa-triangle-exclamation"
+            class="font-weight-bold mb-3"
+            variant="outlined"
+          >
+            {{ bodyError }}
+          </v-alert>
+        </v-col>
+      </v-row>
+
+      <!-- General Submission Errors -->
+      <v-row v-if="submissionErrors?.generalErrors" class="mb-3">
+        <v-col>
+          <v-alert
+            v-for="generalError in submissionErrors.generalErrors"
+            :key="generalError"
+            color="error"
+            icon="fa:fas fa-triangle-exclamation"
+            class="font-weight-bold mb-3"
+            variant="outlined"
+          >
+            {{ generalError }}
+          </v-alert>
+        </v-col>
+      </v-row>
+
+      <!-- File Submission Errors -->
+      <v-row v-if="submissionErrors?.rowErrors" class="mb-3">
+        <v-col>
+          <v-alert class="pa-0" color="error" variant="outlined">
+            <!-- errors related to the content of specific lines in the file -->
+            <div class="d-flex font-weight-bold">
+              <v-icon
+                icon="fa:fas fa-triangle-exclamation"
+                class="my-3 ml-3"
+              ></v-icon>
+              <p class="ma-3">
+                The submission contains errors which must be corrected. Please
+                review the following lines from the uploaded file:
+              </p>
+            </div>
+            <v-divider color="error" class="border-opacity-100" />
+            <v-table density="compact">
+              <thead>
+                <tr>
+                  <th id="line-num-header" class="text-left">Row</th>
+                  <th id="problem-desc-header" class="text-left">Problem(s)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="rowError in submissionErrors.rowErrors"
+                  :key="rowError.rowNum"
+                  :data-testid="`error-on-line-${rowError.rowNum}`"
+                >
+                  <td class="text-left">{{ rowError.rowNum }}</td>
+                  <td class="text-left">
+                    <span
+                      v-for="errMsg in rowError.errorMsgs"
+                      :key="errMsg"
+                      class="mr-2"
+                    >
+                      {{ errMsg }}
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </v-table>
+          </v-alert>
+        </v-col>
+      </v-row>
+
+      <v-row
+        density="compact"
+        class="pa-5 d-flex align-center"
+        style="
+          border: 3px dashed var(--bcds-theme-gray-80);
+          border-radius: 10px;
+          min-height: 7em;
+        "
+        :class="{ 'file-success': !!uploadFileValue }"
+      >
+        <v-col>
+          <div
+            v-if="!uploadFileValue"
+            class="d-flex justify-center align-center"
+          >
+            <p class="text-title-small text-bcds-text-secondary mr-2">
+              Supported format: CSV. Maximum file size:
+              {{ maxFileUploadSize }}.
+            </p>
+            <v-btn-secondary
+              id="uploadFileButton"
+              type="button"
+              :loading="isSelectingFile"
+              @click="selectFile"
+            >
+              Upload file
+            </v-btn-secondary>
+            <v-file-input
+              v-show="false"
+              id="csvFile"
+              ref="uploadFile"
+              v-model="uploadFileValue"
+              :accept="fileAccept"
+              :error-messages="fileInputError"
+              :rules="requiredRules"
+            />
+          </div>
+          <div v-if="uploadFileValue" class="d-flex align-center">
+            <div class="d-flex justify-center" style="flex: 1">
+              {{ uploadFileValue.name }} ({{ uploadFileSize }})
+            </div>
+            <div>
+              <v-btn
+                variant="text"
+                icon="fa:fas fa-xmark"
+                aria-label="Remove CSV"
+                @click="uploadFileValue = undefined"
               />
             </div>
-            <div v-if="uploadFileValue" class="d-flex align-center">
-              <div class="d-flex justify-center" style="flex: 1">
-                {{ uploadFileValue.name }} ({{ uploadFileSize }})
-              </div>
-              <div>
-                <v-btn
-                  variant="text"
-                  icon="fa:fas fa-xmark"
-                  aria-label="Remove CSV"
-                  @click="uploadFileValue = undefined"
-                />
-              </div>
-            </div>
-          </v-col>
-        </v-row>
+          </div>
+        </v-col>
+      </v-row>
 
-        <v-row class="mt-6">
-          <v-col class="d-flex justify-center">
-            <v-btn-primary id="submitButton" type="submit">
-              Generate Draft Report
-            </v-btn-primary>
-          </v-col>
-        </v-row>
-        <v-row v-if="isSubmit && !formReady" density="compact" class="mt-4">
-          <v-col class="text-error d-flex justify-center">
-            Please check the form and correct all errors before submitting.
-          </v-col>
-        </v-row>
+      <v-row class="mt-6">
+        <v-col class="d-flex justify-center">
+          <v-btn-primary id="submitButton" type="submit">
+            Generate Draft Report
+          </v-btn-primary>
+        </v-col>
+      </v-row>
+      <v-row v-if="isSubmit && !formReady" density="compact" class="mt-4">
+        <v-col class="text-error d-flex justify-center">
+          Please check the form and correct all errors before submitting.
+        </v-col>
+      </v-row>
 
-        <v-row density="compact" class="mt-4">
-          <v-col class="text-dark-gray d-flex justify-center">
-            Your CSV file and draft report will not be shared with the B.C.
-            Government.
-          </v-col>
-        </v-row>
+      <v-row density="compact" class="mt-4">
+        <v-col class="text-dark-gray d-flex justify-center">
+          Your CSV file and draft report will not be shared with the B.C.
+          Government.
+        </v-col>
+      </v-row>
 
-        <v-row class="mt-4">
-          <v-col>
-            <v-alert v-if="alertMessage" :color="alertType" class="mb-3">
-              {{ alertMessage }}
-            </v-alert>
-          </v-col>
-        </v-row>
+      <v-row class="mt-4">
+        <v-col>
+          <v-alert v-if="alertMessage" :color="alertType" class="mb-3">
+            {{ alertMessage }}
+          </v-alert>
+        </v-col>
+      </v-row>
 
-        <v-overlay
-          :persistent="true"
-          :model-value="isProcessing"
-          class="align-center justify-center"
-        >
-          <spinner />
-        </v-overlay>
-      </div>
+      <v-overlay
+        :persistent="true"
+        :model-value="isProcessing"
+        class="align-center justify-center"
+      >
+        <spinner />
+      </v-overlay>
     </v-form>
 
     <!-- dialogs -->
@@ -699,10 +570,12 @@
 import Spinner from './Spinner.vue';
 import ReportStepper from './util/ReportStepper/Stepper.vue';
 import RichTextArea from './RichTextArea.vue';
+import AddressSelector from './addressSelector/AddressSelector.vue';
+import FormFieldLabel from './util/FormFieldLabel.vue';
 import ApiService, { ISubmission } from '../common/apiService';
 import { useCodeStore } from '../store/modules/codeStore';
 import { authStore } from '../store/modules/auth';
-import { mapActions, mapState } from 'pinia';
+import { mapActions, mapState, mapWritableState } from 'pinia';
 import {
   useReportStepperStore,
   ReportMode,
@@ -745,6 +618,8 @@ export default {
     ReportStepper,
     ConfirmationDialog,
     RichTextArea,
+    AddressSelector,
+    FormFieldLabel,
   },
   async beforeRouteLeave(to, from, next) {
     if (to.fullPath == this.approvedRoute || this.mode != ReportMode.Edit) {
@@ -825,6 +700,10 @@ export default {
       'reportData',
       'mode',
     ]),
+    ...mapWritableState(useReportStepperStore, [
+      'addressChoice',
+      'manualAddress',
+    ]),
     formReady() {
       return (
         !!this.companyName &&
@@ -839,7 +718,8 @@ export default {
         !!this.confirmReportingYear &&
         !!this.uploadFileValue &&
         this.isEmployerStatementValid &&
-        this.isDataConstraintsValid
+        this.isDataConstraintsValid &&
+        this.isCustomAddressValid
       );
     },
     uploadFileSize() {
@@ -860,6 +740,19 @@ export default {
         !this.dataConstraintsLength ||
         this.dataConstraintsLength <= this.dataConstraintsMaxLength
       );
+    },
+    isCustomAddressValid() {
+      if (!this.addressChoice) return false;
+      if (this.addressChoice !== 'custom') return true;
+
+      const requiredAddressFields = [
+        this.manualAddress.address_line1,
+        this.manualAddress.city,
+        this.manualAddress.province,
+        this.manualAddress.postal_code,
+        this.manualAddress.country,
+      ];
+      return requiredAddressFields.every((value) => !!value?.trim());
     },
   },
   watch: {
@@ -908,10 +801,10 @@ export default {
       sessionStorage.removeItem('backupFormDraft');
       try {
         const draft = JSON.parse(saved);
-        this.setReportInfo(draft);
+        await this.setReportInfo(draft);
         this.initFormInEditMode();
       } catch (e) {
-        console.error('Failed to parse form draft from sessionStorage', e);
+        console.error('Failed to restore form draft from sessionStorage', e);
         return;
       }
     }
@@ -938,10 +831,12 @@ export default {
       this.setStartDate(LocalDate.parse(this.reportData.report_start_date));
       this.dataConstraints = this.reportData.data_constraints;
       this.reportStatus = this.reportData.report_status;
+
       this.confirmReportingYear = true;
     },
     initFormInNonEditMode() {
       const reportYearList = this.reportingYearOptions;
+      this.addressChoice = 'business';
       if (reportYearList?.length) {
         this.reportYear = Math.max(...reportYearList);
       }
@@ -1040,6 +935,8 @@ export default {
           submission = {
             companyName: this.companyName,
             companyAddress: this.companyAddress,
+            companyAddressOverride:
+              this.addressChoice === 'custom' ? { ...this.manualAddress } : null,
             naicsCode: this.naicsCode,
             employeeCountRangeId: this.employeeCountRange,
             startDate: this.startDate.format(dateFormatter),

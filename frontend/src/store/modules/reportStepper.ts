@@ -1,7 +1,11 @@
 import { ref } from 'vue';
 import { defineStore } from 'pinia';
 import ApiService from '../../common/apiService';
-import type { IReport } from '../../common/types';
+import type { IReport, IReportAddress } from '../../common/types';
+import {
+  EMPTY_MANUAL_ADDRESS,
+  type AddressChoice,
+} from '../../components/addressSelector/addressSelector';
 
 export type ReportStage = 'UPLOAD' | 'REVIEW' | 'FINAL';
 export enum ReportMode {
@@ -49,6 +53,8 @@ export const useReportStepperStore = defineStore('reportStepper', () => {
   const reportInfo = ref<IReport>();
   const reportData = ref<IReport>();
   const mode = ref<ReportMode>();
+  const addressChoice = ref<AddressChoice | null>(null);
+  const manualAddress = ref<IReportAddress>({ ...EMPTY_MANUAL_ADDRESS });
 
   const setStage = (value: ReportStage) => {
     stage.value = value;
@@ -60,13 +66,22 @@ export const useReportStepperStore = defineStore('reportStepper', () => {
     reportId.value = undefined;
     reportData.value = undefined;
     reportInfo.value = undefined;
+    addressChoice.value = null;
+    manualAddress.value = { ...EMPTY_MANUAL_ADDRESS };
   };
 
   const setReportInfo = async (report: IReport) => {
     reportId.value = report.report_id;
-    if (report.report_id)
-      reportData.value = await ApiService.getReport(report.report_id);
-    else reportData.value = report;
+    const loadedReport = report.report_id
+      ? await ApiService.getReport(report.report_id)
+      : report;
+    addressChoice.value = loadedReport.company_address_override
+      ? 'custom'
+      : 'business';
+    manualAddress.value = loadedReport.company_address_override
+      ? { ...loadedReport.company_address_override }
+      : { ...EMPTY_MANUAL_ADDRESS };
+    reportData.value = loadedReport;
   };
 
   const setMode = (newMode: ReportMode) => {
@@ -79,6 +94,8 @@ export const useReportStepperStore = defineStore('reportStepper', () => {
     reportInfo,
     reportData,
     mode,
+    addressChoice,
+    manualAddress,
     setStage,
     reset,
     setReportInfo,

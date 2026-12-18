@@ -260,7 +260,9 @@ describe('PublishedReportPage', () => {
       });
       await user.click(getByTestId('emit-html-report-loaded'));
       await user.click(getByTestId('published-report-edit-button'));
-      expect(store.setReportInfo).toHaveBeenCalledWith(reportData);
+      expect(store.setReportInfo).toHaveBeenCalledWith({
+        report_id: 'report-123',
+      });
     });
 
     it('navigates to /generate-report-form', async () => {

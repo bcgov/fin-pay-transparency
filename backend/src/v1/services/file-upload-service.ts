@@ -21,6 +21,13 @@ export interface ISubmission {
   id?: string;
   companyName: string;
   companyAddress: string;
+  companyAddressOverride?: {
+    address_line1: string;
+    city: string;
+    province: string;
+    postal_code: string;
+    country: string;
+  } | null;
   naicsCode: string;
   employeeCountRangeId: string;
   startDate: string;
@@ -130,6 +137,8 @@ const fileUploadService = {
       user_id: payTransparencyUser.user_id,
       user_comment: submission?.comments,
       data_constraints: submission?.dataConstraints,
+      company_address_override:
+        submission?.companyAddressOverride ?? Prisma.DbNull,
       employee_count_range_id: submission?.employeeCountRangeId,
       naics_code: submission?.naicsCode,
       revision: 1,

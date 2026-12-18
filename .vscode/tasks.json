@@ -62,18 +62,29 @@
     {
       // Wait until every server in the launch compound is listening before opening browser tabs.
       "label": "Wait for application servers",
-      "type": "shell",
-      "windows": {
+      "type": "process", //'process' allows using quotes in the command. There must be a default command.
+      //"windows": {
         "command": "powershell",
         "args": ["-NoProfile", "-Command",
-          "$sw = [Diagnostics.Stopwatch]::StartNew(); while($sw.Elapsed.TotalSeconds -lt 30 -and @(8081,8084 | ? { $c=[Net.Sockets.TcpClient]::new(); try { $c.ConnectAsync(\"localhost\",$_).Wait(500) -and $c.Connected -eq $false } catch { $true } finally { $c.Dispose() } }).Count) { Start-Sleep -Milliseconds 250 }"
+          "function Test-PortListening {",
+            "param([int]$Port);",
+            "$client = $null;",
+            "try { $client = [Net.Sockets.TcpClient]::new(); $client.ConnectAsync('localhost', $Port).Wait(500) | Out-Null; $client.Connected }",
+            "catch { $false }",
+            "finally { if ($client -ne $null) { $client.Dispose() } }",
+          "};",
+          "$sw = [Diagnostics.Stopwatch]::StartNew();",
+          "while ($sw.Elapsed.TotalSeconds -lt 30) {",
+            "if (@(8081,8084,3000 | Where-Object { -not (Test-PortListening $_) }).Count -eq 0) { break };",
+            "Start-Sleep -Milliseconds 250",
+          "}"
         ],
-      },
+      //},
       "linux": {
         "command": "bash",
         "args": [
           "-c",
-          "end=$((SECONDS+30)); while (( SECONDS < end )); do p=0; for x in 8081 8084; do timeout 0.5 bash -c \"exec 3<>/dev/tcp/localhost/$x\" 2>/dev/null || p=1; done; (( p )) || break; sleep 0.25; done"
+          "end=$((SECONDS+30)); while (( SECONDS < end )); do p=0; for x in 8081 8084 3000; do timeout 0.5 bash -c \"exec 3<>/dev/tcp/localhost/$x\" 2>/dev/null || p=1; done; (( p )) || break; sleep 0.25; done"
         ]
       },
       "problemMatcher": []
@@ -96,8 +107,8 @@
       // Executes "npm install" in all subdirectories one level deep
       // that contains a package.json.
       "label": "Install all npm packages in parallel",
-      "type": "shell",
-      "windows": {
+      "type": "process", //'process' allows using quotes in the command. There must be a default command.
+      //"windows": {
         "command": "powershell",
         "args": [ "-NoProfile", "-Command",
           "$jobs = @();",
@@ -112,13 +123,13 @@
                   "-ArgumentList $dir }};",
           "$jobs | ForEach-Object { $job = $_; $job | Wait-Job; $job | Receive-Job; $job | Remove-Job; };",
           "Write-Host -ForegroundColor Green \"All npm install jobs have completed.\""
-        ]
-      },
+        ],
+      //},
       "linux": {
         "command": "bash",
         "args": [
           "-c",
-          "find . -mindepth 2 -maxdepth 2 -type f -name package.json -printf %h\\\\0 | xargs -0 -r -P 0 -n 1 sh -c \"output=\\$(npm install --color=always --prefix \\\"\\$1\\\" 2>&1); status=\\$?; printf \\\"\\\\n\\\\033[1;33mDirectory: %s\\\\033[0m\\\\n%s\\\\n\\\" \\\"\\$1\\\" \\\"\\$output\\\"; exit \\\"\\$status\\\"\" _ && echo \"All npm install jobs have completed.\""
+          "find . -mindepth 2 -maxdepth 2 -type f -name package.json -printf '%h\\0' | xargs -0 -r -P 0 -I{} sh -c 'output=$(npm install --color=always --prefix \"$1\" 2>&1); status=$?; printf \"\\n\\033[1;33mDirectory: %s\\033[0m\\n%s\\n\" \"$1\" \"$output\"; exit \"$status\"' _ {} && printf \"\\033[1;32mAll npm install jobs have completed.\\033[0m\\n\""
         ]
       },
       "problemMatcher": []

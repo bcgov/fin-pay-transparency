@@ -8,7 +8,10 @@ import { createTestPlugins } from '../../test-utils/vuetify';
 import * as components from 'vuetify/components';
 import { authStore } from '../../store/modules/auth';
 import { useCodeStore } from '../../store/modules/codeStore';
-import { ReportMode } from '../../store/modules/reportStepper';
+import {
+  ReportMode,
+  useReportStepperStore,
+} from '../../store/modules/reportStepper';
 import InputForm, { ISubmissionError } from '../InputForm.vue';
 import { CsvService, ParseStatus } from '../../common/csvService';
 import ApiService from '../../common/apiService';
@@ -311,6 +314,79 @@ describe('InputForm', () => {
       );
     });
 
+    it('shows error when a custom address field is blank', async () => {
+      await populateAllFields();
+      const reportStepperStore = useReportStepperStore(pinia);
+      await reportStepperStore.$patch({
+        addressChoice: 'custom',
+        manualAddress: {
+          address_line1: '',
+          city: 'Victoria',
+          province: 'BC',
+          postal_code: 'V8V 1X4',
+          country: 'Canada',
+        },
+      });
+
+      await wrapper.find('#submitButton').trigger('submit');
+      await flushPromises();
+
+      expect(errors[0]).toBeInstanceOf(Error);
+      expect(errors[0]?.message).toBe('Form missing required fields');
+      expect(wrapper.find('#reportAddress-label').classes()).toContain(
+        'text-error',
+      );
+      expect(
+        wrapper.find('label[for="manualStreetAddress"]').classes(),
+      ).toContain('text-error');
+    });
+
+    it('submits with a complete custom address', async () => {
+      await populateAllFields();
+      const reportStepperStore = useReportStepperStore(pinia);
+      await reportStepperStore.$patch({
+        addressChoice: 'custom',
+        manualAddress: {
+          address_line1: '',
+          city: '',
+          province: '',
+          postal_code: '',
+          country: '',
+        },
+      });
+
+      const addressSelector = wrapper.findComponent({ ref: 'addressSelector' });
+      await addressSelector
+        .findComponent({ ref: 'manualStreetAddress' })
+        .setValue('123 Main St');
+      await addressSelector
+        .findComponent({ ref: 'manualCity' })
+        .setValue('Victoria');
+      await addressSelector
+        .findComponent({ ref: 'manualProvince' })
+        .setValue('BC');
+      await addressSelector
+        .findComponent({ ref: 'manualPostalCode' })
+        .setValue('V8V 1X4');
+      await addressSelector
+        .findComponent({ ref: 'manualCountry' })
+        .setValue('Canada');
+
+      await wrapper.find('#submitButton').trigger('submit');
+      await flushPromises();
+
+      expect(mockPostSubmission).toHaveBeenCalledTimes(1);
+      expect(mockPostSubmission.mock.calls[0]?.[0]).toMatchObject({
+        companyAddressOverride: {
+          address_line1: '123 Main St',
+          city: 'Victoria',
+          province: 'BC',
+          country: 'Canada',
+          postal_code: 'V8V 1X4',
+        },
+      });
+    });
+
     it('saves a backup draft when submission fails', async () => {
       mockPostSubmission.mockRejectedValueOnce(new Error('Submission failed'));
       // submit
@@ -433,7 +509,12 @@ describe('InputForm', () => {
       employeeCountRanges: mockEmployeeCountRanges,
     } as any);
 
-    expect(wrapper.findAll('input[type="radio"]').length).toBe(1);
+    const employeeCountRangeComponent = wrapper.findComponent({
+      ref: 'employeeCountRange',
+    });
+    expect(
+      employeeCountRangeComponent.findAll('input[type="radio"]').length,
+    ).toBe(1);
   });
 
   it("Form control for 'NAICS Code' is populated with the expected options", async () => {

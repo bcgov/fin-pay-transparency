@@ -4,6 +4,14 @@ export interface IConfigValue {
   reportingYearOptions: number[];
 }
 
+export interface IReportAddress {
+  address_line1: string;
+  city: string;
+  province: string;
+  postal_code: string;
+  country: string;
+}
+
 export interface IReport {
   report_id: string;
   report_start_date: string;
@@ -18,4 +26,5 @@ export interface IReport {
   user_comment: string | null;
   data_constraints: string | null;
   report_url: string | null;
+  company_address_override: IReportAddress | null;
 }

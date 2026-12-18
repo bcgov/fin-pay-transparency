@@ -15,6 +15,30 @@ fileUploadRouter.post(
   [
     body('companyName').exists().isString(),
     body('companyAddress').exists().isString(),
+    body('companyAddressOverride')
+      .optional({ nullable: true })
+      .isObject()
+      .custom((address) => {
+        const fields = [
+          'address_line1',
+          'city',
+          'province',
+          'postal_code',
+          'country',
+        ];
+        if (
+          address === null ||
+          typeof address !== 'object' ||
+          Array.isArray(address) ||
+          !fields.every((field) => typeof address[field] === 'string')
+        ) {
+          return false;
+        }
+        return (
+          fields.reduce((total, field) => total + address[field].length, 0) <=
+          1000
+        );
+      }),
     body('naicsCode').exists().isString(),
     body('employeeCountRangeId').exists().isString(),
     body('startDate').exists().isString(),

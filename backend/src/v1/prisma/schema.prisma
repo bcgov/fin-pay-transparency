@@ -129,6 +129,7 @@ model pay_transparency_report {
   data_constraints                                          String?
   is_unlocked                                               Boolean                            @default(true)
   reporting_year                                            Decimal                            @db.Decimal
+  company_address_override                                  Json?
   report_unlock_date                                        DateTime?                          @db.Timestamp(6)
   admin_user_id                                             String?                            @db.Uuid
   admin_modified_date                                       DateTime?                          @db.Timestamp(6)
@@ -189,6 +190,7 @@ model report_history {
   revision                                         Decimal                   @db.Decimal
   is_unlocked                                      Boolean                   @default(true)
   reporting_year                                   Decimal                   @db.Decimal
+  company_address_override                         Json?
   report_unlock_date                               DateTime?                 @db.Timestamp(6)
   admin_user_id                                    String?                   @db.Uuid
   admin_modified_date                              DateTime?                 @db.Timestamp(6)

@@ -206,6 +206,7 @@ export const Pay_transparency_reportScalarFieldEnum = {
   data_constraints: 'data_constraints',
   is_unlocked: 'is_unlocked',
   reporting_year: 'reporting_year',
+  company_address_override: 'company_address_override',
   report_unlock_date: 'report_unlock_date',
   admin_user_id: 'admin_user_id',
   admin_modified_date: 'admin_modified_date',
@@ -247,6 +248,7 @@ export const Report_historyScalarFieldEnum = {
   revision: 'revision',
   is_unlocked: 'is_unlocked',
   reporting_year: 'reporting_year',
+  company_address_override: 'company_address_override',
   report_unlock_date: 'report_unlock_date',
   admin_user_id: 'admin_user_id',
   admin_modified_date: 'admin_modified_date',
@@ -504,6 +506,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
