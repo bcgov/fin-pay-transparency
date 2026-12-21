@@ -2,6 +2,32 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Helm Chart Values Schema",
   "type": "object",
+  "definitions": {
+    "routeAnnotations": {
+      "type": "object",
+      "properties": {
+        "haproxy.router.openshift.io/rate-limit-connections": {
+          "type": "string",
+          "enum": ["true", "false"]
+        },
+        "haproxy.router.openshift.io/rate-limit-connections.concurrent-tcp": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "haproxy.router.openshift.io/rate-limit-connections.rate-http": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "haproxy.router.openshift.io/rate-limit-connections.rate-tcp": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        }
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
   "properties": {
     "nameOverride": {
       "type": "string"
@@ -234,6 +260,9 @@
             },
             "verificationPath": {
               "type": "string"
+            },
+            "annotations": {
+              "$ref": "#/definitions/routeAnnotations"
             }
           },
           "required": [
@@ -335,6 +364,45 @@
         },
         "affinity": {
           "type": "object"
+        }
+      },
+      "additionalProperties": true
+    },
+    "admin-frontend": {
+      "type": "object",
+      "properties": {
+        "route": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "host": {
+              "type": "string"
+            },
+            "verificationPath": {
+              "type": "string"
+            },
+            "annotations": {
+              "$ref": "#/definitions/routeAnnotations"
+            }
+          },
+          "additionalProperties": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "backend-external": {
+      "type": "object",
+      "properties": {
+        "route": {
+          "type": "object",
+          "properties": {
+            "annotations": {
+              "$ref": "#/definitions/routeAnnotations"
+            }
+          },
+          "additionalProperties": true
         }
       },
       "additionalProperties": true

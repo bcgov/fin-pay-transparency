@@ -125,6 +125,8 @@ frontend:
     enabled: true
     host: ""
     verificationPath: ""
+    # Route annotations; HAProxy rate limits are set only after traffic is measured.
+    annotations: {}
   service:
     type: ClusterIP
     port: 80
@@ -178,6 +180,8 @@ admin-frontend:
     enabled: true
     host: ""
     verificationPath: ""
+    # Route annotations; HAProxy rate limits are set only after traffic is measured.
+    annotations: {}
   service:
     type: ClusterIP
     port: 80
@@ -366,6 +370,9 @@ backend-external:
   replicaCount: 1
   nameOverride: ""
   fullnameOverride: ""
+  route:
+    annotations:
+      haproxy.router.openshift.io/timeout: "180s"
   image:
     repository: ghcr.io/bcgov/fin-pay-transparency/backend-external
     pullPolicy: Always

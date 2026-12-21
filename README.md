@@ -23,6 +23,29 @@ Pay Transparency Reporting Tool is a webapp that employers use to generate a pdf
 - ESLint and Prettier
 - SonarCloud
 
+## OpenShift Route annotations
+
+The frontend, admin frontend, and external API Routes accept extra annotations through
+`<component>.route.annotations` in the chart values (`frontend`, `admin-frontend`,
+`backend-external`). Values must be strings. The external API Route sets
+`haproxy.router.openshift.io/timeout: "180s"` by default.
+
+HAProxy connection limits can be applied per component with the OpenShift router
+annotations, for example:
+
+```yaml
+frontend:
+  route:
+    annotations:
+      haproxy.router.openshift.io/rate-limit-connections: "true"
+      haproxy.router.openshift.io/rate-limit-connections.concurrent-tcp: "<value>"
+      haproxy.router.openshift.io/rate-limit-connections.rate-http: "<value>"
+      haproxy.router.openshift.io/rate-limit-connections.rate-tcp: "<value>"
+```
+
+No limits are enabled by default. Thresholds are set per environment by the application
+team after review.
+
 ## GitHub Actions
 
 ### Automatic actions
