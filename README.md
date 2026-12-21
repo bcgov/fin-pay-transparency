@@ -23,65 +23,28 @@ Pay Transparency Reporting Tool is a webapp that employers use to generate a pdf
 - ESLint and Prettier
 - SonarCloud
 
-## OpenShift Route rate limiting
+## OpenShift Route annotations
 
-The chart applies HAProxy router connection limits to the public frontend, admin frontend,
-and external API Routes. Base values use these limits:
+The frontend, admin frontend, and external API Routes accept extra annotations through
+`<component>.route.annotations` in the chart values (`frontend`, `admin-frontend`,
+`backend-external`). Values must be strings. The external API Route sets
+`haproxy.router.openshift.io/timeout: "180s"` by default.
+
+HAProxy connection limits can be applied per component with the OpenShift router
+annotations, for example:
 
 ```yaml
 frontend:
   route:
     annotations:
       haproxy.router.openshift.io/rate-limit-connections: "true"
-      haproxy.router.openshift.io/rate-limit-connections.concurrent-tcp: "100"
-      haproxy.router.openshift.io/rate-limit-connections.rate-http: "200"
-      haproxy.router.openshift.io/rate-limit-connections.rate-tcp: "500"
+      haproxy.router.openshift.io/rate-limit-connections.concurrent-tcp: "<value>"
+      haproxy.router.openshift.io/rate-limit-connections.rate-http: "<value>"
+      haproxy.router.openshift.io/rate-limit-connections.rate-tcp: "<value>"
 ```
 
-The same annotation keys are available under `admin-frontend.route.annotations` and
-`backend-external.route.annotations`. Environment values files can override individual
-entries. Set the enable annotation to `"false"` to disable enforcement for one component:
-
-```yaml
-frontend:
-  route:
-    annotations:
-      haproxy.router.openshift.io/rate-limit-connections: "false"
-```
-
-Helm map merges retain inherited keys; an empty map does not clear the base annotations.
-Known limit values must be positive integer strings. The external API Route also retains
-`haproxy.router.openshift.io/timeout: "180s"` in its annotation map.
-
-These are HAProxy router-level, source-IP and connection protections. They are not
-per-user quotas, guaranteed cluster-wide counters, or guaranteed HTTP 429 responses.
-Actual behavior depends on the installed router version, router replicas, source-IP
-preservation through proxies or NAT, and HAProxy counter windows. Excess traffic may be
-reset or timed out rather than return an application error.
-
-Custom-domain Routes are not chart-managed and require the same annotations from their
-owning source. Release to an environment is not complete until every generated and
-custom-domain entry point is verified. Live changes require the existing deployment owner
-and explicitly approved cluster context and namespace.
-
-### PR verification
-
-Pull request environments run a chart-static gate before deployment and a bounded live
-Route gate after integration and Playwright traffic passes. The static gate verifies the
-three generated Routes, the backend timeout, valid string overrides, component disabling,
-and schema-negative annotation types.
-
-The live gate temporarily applies low limits only to the PR frontend and backend-external
-Routes, then checks bounded HTTP bursts, TCP creation, concurrent TLS connections, and
-recovery. It restores the base PR annotations in both test cleanup and workflow cleanup.
-The live gate does not mutate custom-domain Routes, certificates, authentication, or
-application code. Independent-source isolation is reported only when a separate controlled
-runner/source is available.
-
-Recovery for a chart-managed Route is to set its enable annotation to `"false"` in the
-owning values source and reconcile the existing deployment, or revert the chart change.
-Custom-domain recovery must be performed through that Route's owner. Do not remove all
-Route annotations or change TLS or authentication while recovering.
+No limits are enabled by default. Thresholds are set per environment by the application
+team after review.
 
 ## GitHub Actions
 
