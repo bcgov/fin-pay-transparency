@@ -17,6 +17,11 @@ on:
         description: "URL of the admin frontend application"
         required: true
         type: string
+      use-pr-seed-fixture:
+        description: "Verify and protect the seeded PR report URL fixture"
+        default: false
+        required: false
+        type: boolean
       timeout-minutes:
         description: "Timeout minutes"
         default: 8
@@ -57,6 +62,7 @@ jobs:
           E2E_ADMIN_USERNAME: ${{ secrets.ADMIN_E2E_TEST_LOGIN_USER_EMAIL }}
           E2E_ADMIN_PASSWORD: ${{ secrets.ADMIN_E2E_TEST_LOGIN_PASSWORD }}
           E2E_ADMIN_TOTP_SECRET: ${{ secrets.ADMIN_E2E_TEST_LOGIN_OTP_SECRET }}
+          E2E_ADMIN_USE_PR_SEED_FIXTURE: ${{ inputs.use-pr-seed-fixture }}
         run: |
           npx playwright test --project="${{ matrix.project }}" --reporter=html
 

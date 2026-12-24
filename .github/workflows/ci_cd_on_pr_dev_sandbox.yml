@@ -71,3 +71,4 @@ jobs:
     secrets: inherit
     with:
       admin-frontend-url: https://pay-transparency-pr-${{ github.event.number }}-admin-frontend.apps.silver.devops.gov.bc.ca
+      use-pr-seed-fixture: true
