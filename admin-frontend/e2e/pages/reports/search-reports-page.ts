@@ -218,8 +218,19 @@ export class SearchReportsPage extends AdminPortalPage {
     await this.waitForTableToFinishLoading();
   }
 
-  async withdrawReport(rowNumber: number) {
-    const targetRow = this.tableRows.nth(rowNumber);
+  async withdrawReport(rowNumber: number, protectedEmployerName?: string) {
+    let targetRow = this.tableRows.nth(rowNumber);
+    if (protectedEmployerName) {
+      targetRow = targetRow.filter({
+        hasNot: this.page.getByRole('cell', {
+          name: protectedEmployerName,
+          exact: true,
+        }),
+      });
+      await expect(targetRow, 'Cannot withdraw the PR URL fixture').toHaveCount(
+        1,
+      );
+    }
     const response = this.waitForActionResult();
     await targetRow.getByRole('button', { name: 'Withdraw report' }).click();
     await this.confirmDialogButton.click();
@@ -270,6 +281,20 @@ export class SearchReportsPage extends AdminPortalPage {
     const actualReports = await this.getDisplayedReports();
     expect(actualReports.length).toBeGreaterThan(0);
     expect(actualReports.some((report) => report.hasUrl)).toBe(true);
+  }
+
+  async verifyReportUrl(employerName: string, year: string, url: string) {
+    const report = this.tableRows
+      .filter({
+        has: this.page.getByRole('cell', { name: employerName, exact: true }),
+      })
+      .filter({
+        has: this.page.getByRole('cell', { name: year, exact: true }),
+      });
+    await expect(report).toHaveCount(1);
+    const link = report.getByRole('link', { name: 'External Url' });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', url);
   }
 
   async verifySearchResultsMatch(expectedReports: DisplayedReportRow[]) {
