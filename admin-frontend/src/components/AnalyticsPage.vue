@@ -1,15 +1,17 @@
 <template>
-  <v-btn-primary
-    v-tooltip:bottom-end="'Only authorized users can access this data'"
-    append-icon="fa fa-arrow-up-right-from-square"
-    class="ml-auto"
-    style="margin-top: -40px"
-    rel="noopener"
-    target="_blank"
-    :href="sanitizeUrl(snowplowUrl)"
-    aria-label="Web Traffic Analytics"
-    >Web Traffic Analytics</v-btn-primary
-  >
+  <div class="d-flex flex-column align-start">
+    <v-btn-primary
+      v-tooltip:bottom-end="'Only authorized users can access this data'"
+      append-icon="fa fa-arrow-up-right-from-square"
+      class="ml-auto"
+      style="margin-top: -40px"
+      rel="noopener"
+      target="_blank"
+      :href="sanitizeUrl(snowplowUrl)"
+      aria-label="Web Traffic Analytics"
+      >Web Traffic Analytics</v-btn-primary
+    >
+  </div>
 
   <div class="w-100 overflow-x-auto">
     <div

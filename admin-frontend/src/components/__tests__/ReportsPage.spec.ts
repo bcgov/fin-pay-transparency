@@ -47,4 +47,28 @@ describe('ReportsPage', () => {
       );
     });
   });
+
+  describe('search result summary', () => {
+    it.each([
+      { resultCount: 0, expectedText: undefined },
+      { resultCount: 1, expectedText: 'Displaying 1 report' },
+      { resultCount: 2, expectedText: 'Displaying 2 reports' },
+    ])(
+      'renders the summary correctly for $resultCount result(s)',
+      async ({ resultCount, expectedText }) => {
+        reportSearchStore.$patch({
+          searchResults: Array.from({ length: resultCount }, () => ({
+            create_date: '2024-01-01T00:00:00Z',
+          })),
+        });
+        await wrapper.vm.$nextTick();
+
+        if (expectedText) {
+          expect(wrapper.text()).toContain(expectedText);
+        } else {
+          expect(wrapper.text()).not.toContain('Displaying');
+        }
+      },
+    );
+  });
 });

@@ -1,7 +1,13 @@
 import { vi, describe, it, expect, afterEach } from 'vitest';
 import { employerService } from '../services/employer-service.js';
-import { EmployerKeyEnum, EmployerMetrics } from '../types/employers.js';
+import {
+  EmployerFilterType,
+  EmployerKeyEnum,
+  EmployerMetrics,
+  EmployerSortType,
+} from '../types/employers.js';
 import prismaReadOnly from '../prisma/__mocks__/prisma-client-readonly-replica.js';
+import { pay_transparency_company } from '../prisma/generated/client.js';
 
 const mockCountPayTransparencyCompanies =
   prismaReadOnly.pay_transparency_company.count;
@@ -105,7 +111,7 @@ describe('employer-service', () => {
       expect(mockCountPayTransparencyCompanies).toHaveBeenCalled();
     });
     it('default to work', async () => {
-      await employerService.getEmployer();
+      await employerService.getEmployer(1000);
       expect(mockFindManyPayTransparencyCompanies).toHaveBeenCalledWith({
         orderBy: [{ company_name: 'asc' }],
         select: { company_id: true, company_name: true, create_date: true },
@@ -114,6 +120,48 @@ describe('employer-service', () => {
         where: {},
       });
       expect(mockCountPayTransparencyCompanies).toHaveBeenCalled();
+    });
+  });
+  describe('getEmployerCSV', () => {
+    it('fetches all matching employers once and formats them as CSV', async () => {
+      mockFindManyPayTransparencyCompanies.mockClear();
+      mockCountPayTransparencyCompanies.mockClear();
+      mockFindManyPayTransparencyCompanies.mockResolvedValueOnce([
+        {
+          company_id: '1',
+          company_name: '=2+2',
+          create_date: new Date('2024-02-20T00:00:00.000Z'),
+        } as pay_transparency_company,
+        {
+          company_id: '2',
+          company_name: 'corpcorp',
+          create_date: new Date('2024-02-20T00:00:00.000Z'),
+        } as pay_transparency_company,
+      ]);
+      const sort: EmployerSortType = [{ field: 'create_date', order: 'desc' }];
+      const filter: EmployerFilterType = [
+        { key: EmployerKeyEnum.Name, operation: 'like', value: 'Test' },
+      ];
+
+      const csv = await employerService.getEmployerCSV(sort, filter);
+
+      expect(
+        mockFindManyPayTransparencyCompanies,
+      ).toHaveBeenCalledExactlyOnceWith({
+        orderBy: [{ create_date: 'desc' }],
+        select: { company_id: true, company_name: true, create_date: true },
+        skip: 0,
+        take: undefined,
+        where: {
+          company_name: { contains: 'Test', mode: 'insensitive' },
+        },
+      });
+      expect(mockCountPayTransparencyCompanies).not.toHaveBeenCalled();
+      expect(csv).toMatchInlineSnapshot(`
+        ""Employer Name","Date of First Log In"
+        "=2+2","2024-02-20T00:00:00.000Z"
+        "corpcorp","2024-02-20T00:00:00.000Z""
+      `);
     });
   });
 });

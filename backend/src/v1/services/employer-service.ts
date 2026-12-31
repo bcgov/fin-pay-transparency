@@ -9,6 +9,7 @@ import {
 import { Prisma } from '../prisma/generated/client.js';
 import { ChronoUnit, convert, ZonedDateTime, ZoneId } from '@js-joda/core';
 import '@js-joda/timezone';
+import Papa from 'papaparse';
 
 export const employerService = {
   /**
@@ -38,9 +39,33 @@ export const employerService = {
     };
   },
 
+  async getEmployerCSV(
+    sort: EmployerSortType = [{ field: 'company_name', order: 'asc' }],
+    query: EmployerFilterType = [],
+  ): Promise<string> {
+    const { employers } = await employerService.getEmployer(
+      undefined,
+      0,
+      sort,
+      query,
+    );
+
+    const csv = Papa.unparse(
+      {
+        fields: ['Employer Name', 'Date of First Log In'],
+        data: employers.map((employer) => [
+          employer.company_name,
+          employer.create_date.toISOString(),
+        ]),
+      },
+      { quotes: true },
+    );
+    return csv;
+  },
+
   /**   */
   async getEmployer(
-    limit: number = 1000,
+    limit: number | undefined,
     offset: number = 0,
     sort: EmployerSortType = [{ field: 'company_name', order: 'asc' }],
     query: EmployerFilterType = [],
@@ -89,15 +114,19 @@ export const employerService = {
         skip: offset,
       });
 
-    const count = await prismaReadOnlyReplica.pay_transparency_company.count({
-      where,
-    });
+    const count =
+      limit === undefined
+        ? result.length
+        : await prismaReadOnlyReplica.pay_transparency_company.count({
+            where,
+          });
 
     return {
       employers: result,
       total: count,
-      totalPages: Math.ceil(count / limit),
-      limit,
+      totalPages:
+        limit === undefined ? Number(count > 0) : Math.ceil(count / limit),
+      limit: limit ?? result.length,
       offset,
     };
   },

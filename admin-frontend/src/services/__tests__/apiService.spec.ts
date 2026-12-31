@@ -1,8 +1,15 @@
 import { AxiosError } from 'axios';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AnnouncementStatus } from '../../types/announcements';
-import { EmployerMetrics, IEmployerSearchResult } from '../../types/employers';
+import {
+  EmployerKeyEnum,
+  EmployerFilterType,
+  EmployerMetrics,
+  EmployerSortType,
+  IEmployerSearchResult,
+} from '../../types/employers';
 import { ReportMetrics } from '../../types/reports';
+import { ApiRoutes } from '../../utils/constant';
 import ApiService from '../apiService';
 
 //Mock the interceptor used by the ApiService so it no longer depends on
@@ -565,6 +572,44 @@ describe('ApiService', () => {
         ).rejects.toThrow();
         expect(mockSaveAs).toHaveBeenCalledTimes(0);
       });
+    });
+  });
+  describe('downloadEmployersCsv', () => {
+    it('requests a CSV matching the supplied search and saves the response', async () => {
+      const filter: EmployerFilterType = [
+        { key: EmployerKeyEnum.Name, operation: 'like', value: 'Test' },
+      ];
+      const sort: EmployerSortType = [{ field: 'company_name', order: 'desc' }];
+      const csvResponse = {
+        data: 'Employer Name,Date of First Log In\r\nTest,2024-01-15T00:00:00Z',
+        headers: { 'content-type': 'text/csv' },
+      };
+      const getSpy = vi
+        .spyOn(ApiService.apiAxios, 'get')
+        .mockResolvedValueOnce(csvResponse);
+
+      await ApiService.downloadEmployersCsv(filter, sort);
+
+      expect(getSpy).toHaveBeenCalledWith(ApiRoutes.EMPLOYER, {
+        headers: { accept: 'text/csv' },
+        params: { filter, sort },
+      });
+      expect(mockSaveAs).toHaveBeenCalledOnce();
+      const savedBlob = mockSaveAs.mock.calls[0][0] as Blob;
+      const csv = await savedBlob.text();
+      expect(savedBlob.type).toBe(csvResponse.headers['content-type']);
+      expect(csv).toBe(csvResponse.data);
+    });
+
+    it('does not save a file when the API request fails', async () => {
+      vi.spyOn(ApiService.apiAxios, 'get').mockRejectedValueOnce(
+        new Error('Export failed'),
+      );
+
+      await expect(ApiService.downloadEmployersCsv()).rejects.toThrow(
+        'Export failed',
+      );
+      expect(mockSaveAs).not.toHaveBeenCalled();
     });
   });
 

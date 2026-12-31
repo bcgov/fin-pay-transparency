@@ -89,27 +89,36 @@
     </div>
   </v-row>
 
-  <v-row v-if="hasSearched" density="compact" class="w-100">
-    <v-col>
-      <v-data-table-server
-        v-model:items-per-page="pageSize"
-        :headers="headers"
-        :items="searchResults"
-        :items-length="totalNum"
-        :loading="isSearching"
-        :items-per-page-options="pageSizeOptions"
-        search=""
-        :no-data-text="
-          hasSearched ? 'No reports matched the search criteria' : ''
-        "
-        @update:options="search"
-      >
-        <template #[`item.create_date`]="{ item }">
-          {{ formatDate(item.create_date) }}
-        </template>
-      </v-data-table-server>
+  <v-row class="mt-0 w-100 mb-3" no-gutters>
+    <v-col class="d-flex justify-end align-start">
+      <v-btn-primary prepend-icon="fa fa-download" @click="exportResults()">
+        Export Results (CSV)
+      </v-btn-primary>
     </v-col>
   </v-row>
+  <template v-if="hasSearched">
+    <v-row density="compact" class="w-100">
+      <v-col>
+        <v-data-table-server
+          v-model:items-per-page="pageSize"
+          :headers="headers"
+          :items="searchResults"
+          :items-length="totalNum"
+          :loading="isSearching"
+          :items-per-page-options="pageSizeOptions"
+          search=""
+          :no-data-text="
+            hasSearched ? 'No reports matched the search criteria' : ''
+          "
+          @update:options="search"
+        >
+          <template #[`item.create_date`]="{ item }">
+            {{ formatDate(item.create_date) }}
+          </template>
+        </v-data-table-server>
+      </v-col>
+    </v-row>
+  </template>
 </template>
 
 <script setup lang="ts">
@@ -147,6 +156,10 @@ const searchResults = ref<Employer[]>([]);
 const totalNum = ref<number>(0);
 const isSearching = ref<boolean>(false);
 const hasSearched = ref<boolean>(false);
+const lastSuccessfulSearch = ref<{
+  filter: EmployerFilterType;
+  sort: EmployerSortType | undefined;
+}>();
 
 const isDirty = computed(() => {
   return (
@@ -180,6 +193,7 @@ function reset() {
   searchResults.value = [];
   totalNum.value = 0;
   hasSearched.value = false;
+  lastSuccessfulSearch.value = undefined;
 }
 
 function buildSearchFilters(): EmployerFilterType {
@@ -241,12 +255,25 @@ async function search(options?) {
     const resp = await ApiService.getEmployers(offset, limit, filter, sort);
     searchResults.value = resp?.employers;
     totalNum.value = resp?.total;
+    lastSuccessfulSearch.value = { filter, sort };
   } catch (e) {
     console.log(e);
     NotificationService.pushNotificationError('Unable to search employers');
   } finally {
     hasSearched.value = true;
     isSearching.value = false;
+  }
+}
+
+async function exportResults() {
+  try {
+    await ApiService.downloadEmployersCsv(
+      lastSuccessfulSearch.value?.filter,
+      lastSuccessfulSearch.value?.sort,
+    );
+  } catch (e) {
+    console.log(e);
+    NotificationService.pushNotificationError('Unable to export employers');
   }
 }
 </script>

@@ -459,6 +459,33 @@ export default {
   },
 
   /**
+   * Downloads employers matching the supplied search filters and sort.
+   */
+  async downloadEmployersCsv(
+    filter: EmployerFilterType = [],
+    sort: EmployerSortType = [{ field: 'company_name', order: 'asc' }],
+  ) {
+    try {
+      const resp = await apiAxios.get(ApiRoutes.EMPLOYER, {
+        headers: { accept: 'text/csv' },
+        params: { filter, sort },
+      });
+
+      if (resp?.data) {
+        const blob = new Blob([resp.data], {
+          type: resp.headers['content-type'],
+        });
+        saveAs(blob, 'employers.csv');
+      } else {
+        throw new Error('Unable to download employers in CSV format');
+      }
+    } catch (e) {
+      console.log(`Failed to download employers in CSV format - ${e}`);
+      throw e;
+    }
+  },
+
+  /**
    * Downloads a PDF of the report with the given id as a blob.
    * Returns the blob.
    * @param {string} reportId
