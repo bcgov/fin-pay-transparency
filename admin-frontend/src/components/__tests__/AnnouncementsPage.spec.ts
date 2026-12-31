@@ -82,7 +82,6 @@ describe('AnnouncementsPage', () => {
   // tests of UI state
 
   it('has search results', async () => {
-    expect(wrapper.findAll('.search-results').length).toBe(1);
     announcementSearchStore.searchResults = mockAnnouncements;
     await nextTick();
     expect(wrapper.html()).toContain(`Displaying ${mockAnnouncements.length}`);

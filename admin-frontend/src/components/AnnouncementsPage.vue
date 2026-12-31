@@ -9,7 +9,7 @@
     </v-row>
   </div>
 
-  <div class="search-results w-100">
+  <div class="w-100">
     <div class="d-flex flex-wrap mb-4 align-center">
       <h6 v-if="searchResults?.length" class="">
         Displaying {{ searchResults.length }} announcement<span

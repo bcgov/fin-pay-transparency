@@ -1,7 +1,11 @@
 import { vi, describe, it, expect } from 'vitest';
-import { flushPromises } from '@vue/test-utils';
+import { flushPromises, mount } from '@vue/test-utils';
 import { screen } from '@testing-library/vue';
-import { renderWithPlugins } from '../../test-utils/vuetify';
+import { PowerBIReportEmbed } from 'powerbi-client-vue-js';
+import {
+  createTestPlugins,
+  renderWithPlugins,
+} from '../../test-utils/vuetify';
 import Analytics from '../AnalyticsPage.vue';
 import ApiService from '../../services/apiService';
 import { NotificationService } from '../../services/notificationService';
@@ -123,6 +127,40 @@ describe('Analytics', () => {
     it('does not push a notification on success', async () => {
       await renderComponent();
       expect(NotificationService.pushNotificationError).not.toHaveBeenCalled();
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // Report sizing
+  // -------------------------------------------------------------------------
+
+  describe('report sizing', () => {
+    it('sizes the embed to the largest report page when loaded', async () => {
+      const plugins = createTestPlugins();
+      const wrapper = mount(Analytics, {
+        global: { plugins: plugins.plugins },
+      });
+      await flushPromises();
+
+      const embed = wrapper.findComponent(PowerBIReportEmbed);
+      const getPages = vi.fn().mockResolvedValue([
+        { defaultSize: { width: 1024, height: 768 } },
+        { defaultSize: { width: 1366, height: 900 } },
+      ]);
+      embed.vm.$emit('report-obj', {
+        getPages,
+      });
+
+      await embed.props('eventHandlers').get('loaded')?.();
+      await flushPromises();
+
+      expect(getPages).toHaveBeenCalledOnce();
+      expect(embed.props('style')).toEqual({
+        width: '1366px',
+        height: '900px',
+      });
+
+      wrapper.unmount();
     });
   });
 

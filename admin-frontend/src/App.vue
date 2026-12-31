@@ -5,11 +5,7 @@
       <SnackBar />
       <SideBar v-if="areHeaderAndSidebarVisible" />
       <Header v-if="areHeaderAndSidebarVisible" />
-      <v-main
-        fluid
-        class="d-flex flex-column align-start"
-        :class="{ 'ptap-panel': areHeaderAndSidebarVisible }"
-      >
+      <v-main fluid :class="{ 'ptap-panel': areHeaderAndSidebarVisible }">
         <BreadcrumbTrail
           v-if="isBreadcrumbTrailVisible"
           class="pa-0 ma-0 mb-3"

@@ -12,12 +12,18 @@ const mockGetEmployer = vi.fn().mockResolvedValue({
   limit: 10,
   totalPages: 0,
 });
+const mockGetEmployerCSV = vi
+  .fn()
+  .mockResolvedValue(
+    '"Employer Name","Date of First Log In"\r\n"Test","2024-01-15T00:00:00.000Z"',
+  );
 
 vi.mock('../services/employer-service', () => ({
   employerService: {
     getEmployer: (...args) => {
       return mockGetEmployer(...args);
     },
+    getEmployerCSV: (...args) => mockGetEmployerCSV(...args),
   },
 }));
 
@@ -28,6 +34,28 @@ describe('employer-routes', () => {
     app.set('query parser', 'extended');
     app.use(bodyParser.json());
     app.use(router);
+  });
+
+  describe('GET / with CSV output', () => {
+    it('delegates CSV generation with the supplied filters and sort', async () => {
+      await request(app)
+        .get('/')
+        .set('Accept', 'text/csv')
+        .query(
+          qs.stringify({
+            sort: [{ field: 'company_name', order: 'desc' }],
+            filter: [{ key: 'company_name', operation: 'like', value: 'Test' }],
+          }),
+        )
+        .expect(200)
+        .expect('Content-Type', /text\/csv/)
+        .expect('Content-Disposition', /employers\.csv/);
+
+      expect(mockGetEmployerCSV).toHaveBeenCalledExactlyOnceWith(
+        [{ field: 'company_name', order: 'desc' }],
+        [{ key: 'company_name', operation: 'like', value: 'Test' }],
+      );
+    });
   });
 
   describe('GET /api/employer', () => {
@@ -85,8 +113,8 @@ describe('employer-routes', () => {
         it('should work with no parameters', async () => {
           await request(app).get('/').expect(200);
           expect(mockGetEmployer).toHaveBeenCalledWith(
-            undefined,
-            undefined,
+            1000,
+            0,
             undefined,
             undefined,
           );

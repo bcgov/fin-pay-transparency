@@ -439,6 +439,62 @@ describe('EmployersPage', () => {
     });
   });
 
+  describe('exportResults', () => {
+    beforeEach(() => {
+      vi.spyOn(ApiService, 'getEmployers').mockResolvedValue({
+        employers: [
+          {
+            company_id: '1',
+            company_name: 'Test Corp',
+            create_date: '2024-01-15T00:00:00Z',
+          },
+        ],
+        total: 1,
+        totalPages: 1,
+        offset: 0,
+        limit: 25,
+      });
+    });
+
+    it('exports the filters and sort from the last successful search', async () => {
+      const downloadSpy = vi
+        .spyOn(ApiService, 'downloadEmployersCsv')
+        .mockResolvedValue(undefined);
+      wrapper.vm.searchText = 'Test';
+      await wrapper.vm.search({
+        sortBy: [{ key: 'company_name', order: 'desc' }],
+      });
+
+      const exportButton = wrapper
+        .findAll('button')
+        .find((button) => button.text().includes('Export Results (CSV)'));
+      await wrapper.vm.exportResults();
+
+      expect(exportButton?.element.disabled).toBe(false);
+      expect(downloadSpy).toHaveBeenCalledWith(
+        [{ key: 'company_name', value: 'Test', operation: 'like' }],
+        [{ field: 'company_name', order: 'desc' }],
+      );
+    });
+
+    it('notifies when the export fails', async () => {
+      vi.spyOn(ApiService, 'downloadEmployersCsv').mockRejectedValue(
+        new Error('Export failed'),
+      );
+      const notificationSpy = vi.spyOn(
+        NotificationService,
+        'pushNotificationError',
+      );
+      await wrapper.vm.search();
+
+      await wrapper.vm.exportResults();
+
+      expect(notificationSpy).toHaveBeenCalledWith(
+        'Unable to export employers',
+      );
+    });
+  });
+
   describe('integration scenarios', () => {
     beforeEach(() => {
       vi.spyOn(ApiService, 'getEmployers').mockResolvedValue({
